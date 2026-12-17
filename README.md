@@ -18,7 +18,7 @@ Requires macOS 14 or later. Download `Nursi.dmg` from the latest release and dra
 
 ## Usage
 
-Click the cup for the panel. Right-click it to start or stop at once. For the terminal, open Settings > General and choose Copy install command, then:
+Click the cup for the panel. Right-click it to start or stop at once. For the terminal, open Settings > General and choose Copy Install Command, then:
 
 ```sh
 nursi run -- make build

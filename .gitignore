@@ -4,9 +4,6 @@ DerivedData/
 xcuserdata/
 .DS_Store
 
-# Licensed font: may not be published
-mac/App/Fonts/Timeless*
-
 # Local only
 docs/
 data/

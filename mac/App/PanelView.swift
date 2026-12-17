@@ -23,15 +23,24 @@ struct PanelView: View {
     ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 14) {
             header
-            if let message = engine.problem ?? engine.state.block?.message { Notice(text: message) }
+            if let message = engine.problem ?? engine.state.block?.message {
+                Label(message, systemImage: "exclamationmark.triangle.fill")
+                    .symbolRenderingMode(.multicolor)
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Divider()
             sessionPicker
+            Divider()
             switches
+            Divider()
             others
+            Divider()
             footer
         }
-        .padding(16)
+        .padding(14)
         .frame(width: 320)
         .task {
             while !Task.isCancelled {
@@ -43,55 +52,54 @@ struct PanelView: View {
     }
 
     private var header: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text(engine.state.wanted == nil ? "Free to sleep" : "Staying awake").font(.heading(23)).tracking(-0.5)
+                Text(engine.state.wanted == nil ? "Free to Sleep" : "Staying Awake").font(.title3.bold())
                 Spacer()
                 if let end = engine.state.nextEnd, end > .now {
                     Text(timerInterval: Date.now...end, countsDown: true)
-                        .font(.mono(13)).monospacedDigit().multilineTextAlignment(.trailing)
+                        .monospacedDigit().foregroundStyle(.secondary).multilineTextAlignment(.trailing)
                         .frame(maxWidth: 80, alignment: .trailing)
                 }
             }
             if engine.state.wanted != nil {
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     ForEach(Array(engine.state.reasons.enumerated()), id: \.offset) { Text($1).lineLimit(1) }
                 }
-                .font(.text(13)).foregroundStyle(.secondary)
-                HStack(spacing: 8) {
+                .foregroundStyle(.secondary)
+                HStack {
                     Button { engine.stop() } label: { Text("Stop").frame(maxWidth: .infinity) }
-                        .buttonStyle(SquareButton(filled: true, fullWidth: true))
+                        .buttonStyle(.borderedProminent)
                     if engine.state.nextEnd != nil {
-                        Button("Add 30m") { engine.extend() }.buttonStyle(SquareButton())
+                        Button("Add 30 Minutes") { engine.extend() }
                     }
                 }
+                .controlSize(.large)
             }
         }
     }
 
     private var sessionPicker: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionLabel("Keep awake for")
+            sectionTitle("Keep Awake For")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
                 ForEach(Self.presets, id: \.label) { preset in
                     Button {
                         engine.tryStart(preset.minutes.map { .at(.now + Double($0) * 60) } ?? .never)
                     } label: {
-                        Text(preset.label).lineLimit(1)
+                        Text(preset.label).lineLimit(1).frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(SquareButton(fullWidth: true))
                 }
             }
             HStack(spacing: 6) {
                 Button("Until…") { pickingTime.toggle() }
-                    .buttonStyle(SquareButton(fullWidth: true))
                 WhileMenu(engine: engine)
             }
             if pickingTime {
                 HStack {
                     DatePicker("End time", selection: $until, displayedComponents: .hourAndMinute).labelsHidden()
                     Spacer()
-                    Button("Start") { startUntil() }.buttonStyle(SquareButton(filled: true))
+                    Button("Start") { startUntil() }.buttonStyle(.borderedProminent)
                 }
             }
         }
@@ -102,9 +110,9 @@ struct PanelView: View {
             SwitchRow(title: "Keep the display on", symbol: "display", isOn: option(\.displayOn))
             if engine.state.displayHeldBack {
                 HStack {
-                    Text("On battery, so it can turn off").font(.text(12)).foregroundStyle(.secondary)
+                    Text("On battery, so it can turn off").font(.callout).foregroundStyle(.secondary)
                     Spacer()
-                    Button("Keep it on") { engine.keepDisplayOnAnyway() }.buttonStyle(SquareButton())
+                    Button("Keep It On") { engine.keepDisplayOnAnyway() }
                 }
                 .padding(.leading, 28)
             }
@@ -116,16 +124,16 @@ struct PanelView: View {
         // Several copies of one program are one line with a count.
         let others = Dictionary(grouping: blockers.filter { $0.pid != ProcessInfo.processInfo.processIdentifier }, by: \.name)
             .sorted { $0.key.lowercased() < $1.key.lowercased() }
-        VStack(alignment: .leading, spacing: 8) {
-            SectionLabel("Also keeping this Mac awake")
+        VStack(alignment: .leading, spacing: 6) {
+            sectionTitle("Also Keeping This Mac Awake")
             if let blockersProblem {
-                Text(blockersProblem).font(.text(12)).foregroundStyle(.secondary)
+                Text(blockersProblem).foregroundStyle(.secondary)
             } else if others.isEmpty {
-                Text("Nothing else").font(.text(13)).foregroundStyle(.secondary)
+                Text("Nothing else").foregroundStyle(.secondary)
             }
             ForEach(others.prefix(6), id: \.key) { name, copies in
                 HStack {
-                    Text(copies.count > 1 ? "\(name) (\(copies.count))" : name).font(.text(13)).lineLimit(1)
+                    Text(copies.count > 1 ? "\(name) (\(copies.count))" : name).lineLimit(1)
                     Spacer()
                     if copies.contains(where: \.keepsDisplayOn) {
                         Image(systemName: "display").foregroundStyle(.secondary).help("Also keeps the display on")
@@ -134,7 +142,7 @@ struct PanelView: View {
                 }
             }
             if others.count > 6 {
-                Text("And \(others.count - 6) more").font(.text(12)).foregroundStyle(.secondary)
+                Text("And \(others.count - 6) more").foregroundStyle(.secondary)
             }
         }
     }
@@ -145,7 +153,10 @@ struct PanelView: View {
             Spacer()
             Button("Quit") { NSApp.terminate(nil) }.keyboardShortcut("q")
         }
-        .buttonStyle(SquareButton())
+    }
+
+    private func sectionTitle(_ title: String) -> some View {
+        Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary).accessibilityAddTraits(.isHeader)
     }
 
     private func option(_ path: WritableKeyPath<SessionOptions, Bool>) -> Binding<Bool> {
@@ -181,9 +192,9 @@ private struct SwitchRow: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: symbol).foregroundStyle(.secondary).frame(width: 20).accessibilityHidden(true)
-            Text(title).font(.text(13)).accessibilityHidden(true)
+            Text(title).accessibilityHidden(true)
             Spacer()
-            Toggle(title, isOn: $isOn).toggleStyle(.switch).controlSize(.mini).labelsHidden().tint(.primary)
+            Toggle(title, isOn: $isOn).toggleStyle(.switch).controlSize(.mini).labelsHidden()
         }
     }
 }
@@ -204,8 +215,8 @@ private struct WhileMenu: View {
             Text("While…")
         }
         .menuStyle(.button)
-        .menuIndicator(.hidden)
-        .buttonStyle(SquareButton(fullWidth: true))
+        .buttonStyle(.bordered)
+        .fixedSize()
     }
 }
 

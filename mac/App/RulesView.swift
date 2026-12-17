@@ -8,9 +8,9 @@ struct RulesView: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
                 Text("Keep this Mac awake on its own, when things you choose are true.")
-                    .font(.text(13)).foregroundStyle(.secondary)
+                    .foregroundStyle(.secondary)
                 Spacer()
-                Button("New rule") { editing = Rule() }
+                Button("New Rule") { editing = Rule() }
             }
             if engine.settings.rules.isEmpty {
                 ContentUnavailableView("No rules yet", systemImage: "list.bullet",
@@ -21,7 +21,7 @@ struct RulesView: View {
                 }
             }
         }
-        .padding(8)
+        .padding(16)
         .sheet(item: $editing) { rule in
             RuleEditor(rule: rule, sensors: engine.sensors) { saved in
                 if let index = engine.settings.rules.firstIndex(where: { $0.id == saved.id }) {
@@ -37,13 +37,13 @@ struct RulesView: View {
         HStack(spacing: 10) {
             Toggle("Turn on \(rule.wrappedValue.name)", isOn: rule.enabled).labelsHidden().toggleStyle(.switch).controlSize(.small)
             VStack(alignment: .leading, spacing: 2) {
-                Text(rule.wrappedValue.name).font(.text(14, medium: true))
+                Text(rule.wrappedValue.name).fontWeight(.medium)
                 Text(rule.wrappedValue.conditions.map(\.summary).joined(separator: " and "))
-                    .font(.text(12)).foregroundStyle(.secondary).lineLimit(2)
+                    .font(.callout).foregroundStyle(.secondary).lineLimit(2)
             }
             Spacer()
             if engine.state.activeRules.contains(where: { $0.id == rule.wrappedValue.id }) {
-                Text("ACTIVE").font(.mono(10)).tracking(1.2)
+                Text("Active").foregroundStyle(.secondary)
             }
             Button("Edit") { editing = rule.wrappedValue }
             Button("Delete") { engine.settings.rules.removeAll { $0.id == rule.wrappedValue.id } }
@@ -102,7 +102,7 @@ private struct RuleEditor: View {
             }
             .padding(16)
         }
-        .font(.text(13))
+
         .frame(width: 500, height: 480)
     }
 }
@@ -113,7 +113,7 @@ private struct ConditionEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Label(condition.kind.title, systemImage: condition.kind.symbol).font(.text(13, medium: true))
+            Label(condition.kind.title, systemImage: condition.kind.symbol).fontWeight(.medium)
             switch condition.kind {
             case .externalDisplay, .powerAdapter: EmptyView()
             case .battery, .cpu: Stepper("Above \(condition.percent)%", value: $condition.percent, in: 5...95, step: 5)
@@ -153,7 +153,7 @@ private struct ConditionEditor: View {
         }
         if condition.kind == .wifi, sensors.wifiNameIsHidden {
             Text("macOS hides network names until you allow Nursi in System Settings > Privacy & Security > Location Services.")
-                .font(.text(12)).foregroundStyle(.secondary)
+                .font(.callout).foregroundStyle(.secondary)
         }
     }
 
