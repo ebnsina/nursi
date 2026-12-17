@@ -1,18 +1,31 @@
 import ServiceManagement
 import SwiftUI
 
-struct SettingsView: View {
-    @Bindable var engine: Engine
+/// The settings window, with the toolbar tabs Apple's own apps use.
+final class SettingsTabs: NSTabViewController {
+    private static let size = NSSize(width: 620, height: 500)
 
-    var body: some View {
-        TabView {
-            GeneralView(engine: engine).tabItem { Label("General", systemImage: "gearshape") }
-            RulesView(engine: engine).tabItem { Label("Rules", systemImage: "list.bullet") }
-            HistoryView(history: engine.state.history).tabItem { Label("History", systemImage: "clock") }
-            AboutView().tabItem { Label("About", systemImage: "info.circle") }
-        }
-        .padding(16)
-        .frame(minWidth: 560, minHeight: 460)
+    init(engine: Engine) {
+        super.init(nibName: nil, bundle: nil)
+        tabStyle = .toolbar
+        add("General", "gearshape", GeneralView(engine: engine))
+        add("Rules", "list.bullet", RulesView(engine: engine))
+        add("History", "clock", HistoryView(engine: engine))
+        add("About", "info.circle", AboutView())
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("Not used") }
+
+    private func add(_ title: String, _ symbol: String, _ view: some View) {
+        let page = NSHostingController(rootView: view.frame(width: Self.size.width, height: Self.size.height))
+        // Without this the window opens at its default width and cuts the page off.
+        page.preferredContentSize = Self.size
+        page.title = title
+        let item = NSTabViewItem(viewController: page)
+        item.label = title
+        item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+        addTabViewItem(item)
     }
 }
 
@@ -28,7 +41,7 @@ private struct GeneralView: View {
 
     var body: some View {
         Form {
-            if let problem = engine.problem { Notice(text: problem) }
+            if let problem = engine.problem { Label(problem, systemImage: "exclamationmark.triangle.fill").symbolRenderingMode(.multicolor) }
             Section {
                 Toggle("Open Nursi when you log in", isOn: $opensAtLogin)
                     .onChange(of: opensAtLogin) { setOpensAtLogin() }
@@ -55,7 +68,7 @@ private struct GeneralView: View {
             }
             Section("Terminal") {
                 LabeledContent {
-                    Button(copied ? "Copied" : "Copy install command") {
+                    Button(copied ? "Copied" : "Copy Install Command") {
                         NSPasteboard.general.clearContents()
                         copied = NSPasteboard.general.setString(installCommand, forType: .string)
                     }
@@ -66,7 +79,7 @@ private struct GeneralView: View {
             }
         }
         .formStyle(.grouped)
-        .font(.text(13))
+
     }
 
     private var batteryLimitOn: Binding<Bool> {
@@ -100,7 +113,7 @@ private struct ShortcutField: View {
         LabeledContent(title) {
             HStack {
                 Button(monitor != nil ? "Press keys…" : combo?.label ?? "Set shortcut") { monitor == nil ? record() : finish() }
-                    .font(.mono(12))
+
                 if combo != nil {
                     Button("Clear") { combo = nil }
                 }
@@ -133,18 +146,19 @@ private struct AboutView: View {
     var body: some View {
         VStack(spacing: 10) {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 96, height: 96).accessibilityHidden(true)
-            Text("Nursi").font(.heading(36)).tracking(-0.9)
-            Text("Version \(version)").font(.mono(12)).foregroundStyle(.secondary)
-            Text("Made by Ebn Sina").font(.text(14))
-            Text("No account, no tracking, no network connections.").font(.text(13)).foregroundStyle(.secondary)
-            Link("Website", destination: URL(string: "https://ebnsina.github.io/nursi/")!).font(.text(13, medium: true))
+            Text("Nursi").font(.largeTitle.bold())
+            Text("Version \(version)").foregroundStyle(.secondary)
+            Text("Made by Ebn Sina")
+            Text("No account, no tracking, no network connections.").foregroundStyle(.secondary)
+            Link("Website", destination: URL(string: "https://ebnsina.github.io/nursi/")!).fontWeight(.medium)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
 private struct HistoryView: View {
-    let history: [HistoryEntry]
+    let engine: Engine
+    private var history: [HistoryEntry] { engine.state.history }
 
     private static let length: Duration.UnitsFormatStyle = .units(allowed: [.hours, .minutes], width: .narrow, zeroValueUnits: .hide)
 
@@ -153,13 +167,13 @@ private struct HistoryView: View {
             ContentUnavailableView("No sessions yet", systemImage: "clock", description: Text("Finished sessions show up here, with the reason each one ended."))
         } else {
             Table(history) {
-                TableColumn("Session") { Text($0.label).font(.text(13)) }
+                TableColumn("Session") { Text($0.label) }
                 TableColumn("Started") {
-                    Text($0.started.formatted(date: .abbreviated, time: .shortened)).font(.mono(11)).monospacedDigit()
+                    Text($0.started.formatted(date: .abbreviated, time: .shortened)).monospacedDigit()
                 }
                 .width(170)
-                TableColumn("Length") { Text(length(of: $0)).font(.mono(11)).monospacedDigit() }.width(70)
-                TableColumn("Ended because") { Text($0.reason.label).font(.text(13)) }
+                TableColumn("Length") { Text(length(of: $0)).monospacedDigit() }.width(70)
+                TableColumn("Ended because") { Text($0.reason.label) }
             }
         }
     }

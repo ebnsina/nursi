@@ -9,8 +9,10 @@ func draw(_ pixels: Int) -> Data {
     let context = NSGraphicsContext(bitmapImageRep: bitmap)!
     NSGraphicsContext.current = context
     context.cgContext.scaleBy(x: CGFloat(pixels) / 1024, y: CGFloat(pixels) / 1024)
-    NSColor(white: 0.09, alpha: 1).setFill()
-    NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 185, yRadius: 185).fill()
+    // Brand amber, #B45309, lit from above.
+    let light = NSColor(srgbRed: 0.878, green: 0.467, blue: 0.102, alpha: 1), amber = NSColor(srgbRed: 0.706, green: 0.325, blue: 0.035, alpha: 1)
+    NSGradient(starting: light, ending: amber)!.draw(
+        in: NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 185, yRadius: 185), angle: -90)
     NSColor.white.set()
     context.cgContext.translateBy(x: 512 - 9 * 34, y: 512 - 9 * 34)
     context.cgContext.scaleBy(x: 34, y: 34)
