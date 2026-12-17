@@ -100,6 +100,14 @@ struct PanelView: View {
     private var switches: some View {
         VStack(spacing: 8) {
             SwitchRow(title: "Keep the display on", symbol: "display", isOn: option(\.displayOn))
+            if engine.state.displayHeldBack {
+                HStack {
+                    Text("On battery, so it can turn off").font(.text(12)).foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Keep it on") { engine.keepDisplayOnAnyway() }.buttonStyle(SquareButton())
+                }
+                .padding(.leading, 28)
+            }
             SwitchRow(title: "Stay awake with the lid closed", symbol: "laptopcomputer", isOn: option(\.lidClosed))
         }
     }

@@ -38,7 +38,11 @@ private struct GeneralView: View {
                 Toggle("Keep the display on", isOn: $engine.settings.options.displayOn)
                 Toggle("Stay awake with the lid closed", isOn: $engine.settings.options.lidClosed)
             }
-            Section("Safety") {
+            Section("Battery and heat") {
+                Toggle(isOn: $engine.settings.limits.saveBattery) {
+                    Text("Let the display turn off on battery")
+                    Text("Your Mac keeps working. Turn this off if you often present while unplugged.")
+                }
                 Toggle("Let the Mac sleep when the battery is low", isOn: batteryLimitOn)
                 if let floor = engine.settings.limits.batteryFloor {
                     Stepper("At \(floor)% or below, when unplugged", value: batteryFloor, in: 5...90, step: 5)

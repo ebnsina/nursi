@@ -32,6 +32,8 @@ enum ControlServer {
             options.displayOn = display ?? options.displayOn
             options.lidClosed = lid ?? options.lidClosed
             do { try engine.start(end, options: options) } catch { return Control.Reply(ok: false, message: error.message) }
+            // Typing `--display on` is a clear choice, on battery too.
+            if display == true { engine.keepDisplayOnAnyway() }
         case .stop: engine.stop()
         case .status: break
         }
@@ -43,6 +45,8 @@ extension AwakeState {
     var reasons: [String] { sessions.map(\.end.label) + activeRules.map { "Rule: \($0.name)" } }
 
     var summary: String {
-        reasons.isEmpty ? "This Mac is free to sleep." : "Keeping this Mac awake. \(reasons.joined(separator: ", "))."
+        guard !reasons.isEmpty else { return "This Mac is free to sleep." }
+        let display = displayHeldBack ? " The display can turn off to save battery." : ""
+        return "Keeping this Mac awake. \(reasons.joined(separator: ", ")).\(display)"
     }
 }
