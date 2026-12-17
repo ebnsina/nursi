@@ -32,8 +32,6 @@ enum ControlServer {
             options.displayOn = display ?? options.displayOn
             options.lidClosed = lid ?? options.lidClosed
             do { try engine.start(end, options: options) } catch { return Control.Reply(ok: false, message: error.message) }
-            // Typing `--display on` is a clear choice, on battery too.
-            if display == true { engine.keepDisplayOnAnyway() }
         case .stop: engine.stop()
         case .status: break
         }

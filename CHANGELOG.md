@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Sessions you start yourself now keep the display on when unplugged, if "Keep the display on" is on. Before, the display could turn off and lock the Mac before the session ended.
+- Battery saving now applies to rules only.
+
 ## 1.0.1
 
 - The rule editor no longer cuts off its left side when a rule has days and times.

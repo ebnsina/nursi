@@ -4,7 +4,7 @@ struct Limits: Codable, Equatable {
     /// Nil turns the battery limit off.
     var batteryFloor: Int? = 20
     var stopWhenHot = true
-    /// On battery, sessions keep the Mac working but let the display turn off.
+    /// On battery, rules keep the Mac working but let the display turn off. Sessions always follow their own switch.
     var saveBattery = true
 
     init(batteryFloor: Int? = 20, stopWhenHot: Bool = true, saveBattery: Bool = true) {
@@ -65,7 +65,7 @@ struct AwakeState: Equatable {
     /// Rules the user stopped by hand. They stay off until their conditions stop matching.
     private var dismissed: Set<UUID> = []
     private var savingBattery = false
-    /// The user asked for the display to stay on despite the battery. Lasts until a new session, or until nothing runs.
+    /// The user asked for the display to stay on despite the battery. Lasts until nothing runs.
     private var displayOnAnyway = false
 
     init(history: [HistoryEntry] = []) { self.history = history }
@@ -77,8 +77,10 @@ struct AwakeState: Equatable {
         return options
     }
 
-    /// A session asks for the display to stay on, but it may turn off to save battery.
-    var displayHeldBack: Bool { savingBattery && !displayOnAnyway && requested?.displayOn == true }
+    /// Only a rule asks for the display to stay on, and nobody may be there to see it, so it may turn off to save battery.
+    var displayHeldBack: Bool {
+        savingBattery && !displayOnAnyway && requested?.displayOn == true && !sessions.contains { $0.options.displayOn }
+    }
 
     private var requested: SessionOptions? {
         let all = sessions.map(\.options) + activeRules.map(\.options)
@@ -97,7 +99,6 @@ struct AwakeState: Equatable {
         if case .at(let date) = end, date <= now { throw StartError("That time has already passed.") }
         if !end.isProcess {
             if let main { finish(main.id, reason: .replaced, now: now) }
-            displayOnAnyway = false
         }
         sessions.append(Session(end: end, options: options, started: now))
     }

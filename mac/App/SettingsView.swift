@@ -74,8 +74,8 @@ private struct GeneralView: View {
             }
             Section("Battery and heat") {
                 Toggle(isOn: $engine.settings.limits.saveBattery) {
-                    Text("Let the display turn off on battery")
-                    Text("Your Mac keeps working. Turn this off if you often present while unplugged.")
+                    Text("On battery, rules let the display turn off")
+                    Text("Your Mac keeps working. Sessions you start yourself are not affected.")
                 }
                 Toggle("Let the Mac sleep when the battery is low", isOn: batteryLimitOn)
                 if let floor = engine.settings.limits.batteryFloor {
