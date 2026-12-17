@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nursi: keep your Mac awake, free menu bar app</title>
+<meta name="description" content="Nursi is a free menu bar app that keeps your Mac awake while you work, then lets it sleep. No account, no tracking. For macOS 14 or later.">
+<link rel="canonical" href="https://ebnsina.github.io/nursi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nursi: keep your Mac awake, free menu bar app">
+<meta property="og:description" content="Nursi is a free menu bar app that keeps your Mac awake while you work, then lets it sleep. No account, no tracking. For macOS 14 or later.">
+<meta property="og:url" content="https://ebnsina.github.io/nursi/">
+<meta property="og:image" content="https://ebnsina.github.io/nursi/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nursi","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ebn Sina"},"url":"https://ebnsina.github.io/nursi/"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+<a class="logo" href="./"><img src="icon.svg" width="28" height="28" alt="">Nursi</a>
+<a href="about.html">About</a>
+<a href="https://github.com/ebnsina/nursi">GitHub</a>
+</header>
+<main id="main" class="wrap">
+<div class="hero">
+<div>
+<h1>Your Mac stays awake until the work is done.</h1>
+<p class="lede">Nursi is a free menu bar app that stops your Mac from sleeping during a build, a download or a talk, then lets it sleep when that ends.</p>
+<div class="actions"><a class="button" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg">Download for Mac</a><a class="button quiet" href="#install">How to install</a></div>
+<p class="small">macOS 14 or later, Apple silicon and Intel. No account.</p>
+</div>
+<div class="panel" role="img" aria-label="The Nursi panel: staying awake while make runs, with 1 hour 24 minutes left">
+<div class="top"><strong>Staying awake</strong><span class="time">1:24:10</span></div>
+<div class="muted">Until 6:30 PM<br>While make runs</div>
+<div class="stop">Stop</div>
+<div class="label">Keep awake for</div>
+<div class="keys"><span>15m</span><span>30m</span><span>1h</span><span>90m</span><span>2h</span><span>4h</span><span>8h</span><span>No limit</span></div>
+<div class="label">Also keeping this Mac awake</div>
+<div>Google Chrome<br>Sound is playing or recording</div>
+</div>
+</div>
+
+<section>
+<ul class="facts">
+<li><b>1.5 MB</b>to download</li>
+<li><b>13 MB</b>of memory in the menu bar</li>
+<li><b>0.00 s</b>of processor time in a one-minute session</li>
+</ul>
+<p class="small">Measured on an Apple silicon Mac running macOS 27.3, with the panel closed and no rules set.</p>
+</section>
+
+<section>
+<h2>Awake for a reason, not by accident</h2>
+<p class="lede">Every session ends on its own, or tells you why it's still on.</p>
+<div class="grid">
+<div><h3>Stay awake until it ends</h3><p>Pick a length or a time of day. Or tie it to something: an open app, a running command, or the downloads in progress.</p></div>
+<div><h3>Rules that start by themselves</h3><p>Plug in a display, join the office Wi-Fi, open Keynote. Combine apps, devices, drives, battery, processor load and days of the week.</p></div>
+<div><h3>Closed lid, without the hot bag</h3><p>Keep working with the lid shut. If the Mac gets hot or the battery runs low, Nursi ends the session and lets it sleep.</p></div>
+<div><h3>See what's keeping it awake</h3><p>The panel lists every app holding off sleep, not only Nursi. History shows when each session ended and why.</p></div>
+<div><h3>Built for the keyboard too</h3><p>Set a shortcut that works in any app, or use the actions in Apple Shortcuts and Spotlight.</p></div>
+<div><h3>Nothing leaves your Mac</h3><p>No account, no ads, no tracking. Nursi makes no network connections at all.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Put <code>nursi run</code> in front of any slow command</h2>
+<p class="lede">Your Mac stays awake until the command finishes. Its output and exit code stay the same.</p>
+<pre><code>nursi run -- make build       # awake until the build ends
+nursi start --for 90m         # a set time
+nursi start --until 18:00     # a time of day
+nursi start --app Keynote     # while an app is open
+nursi why                     # what is keeping this Mac awake?</code></pre>
+<p class="small">To turn on the command, open Nursi's Settings and choose Copy install command.</p>
+</section>
+
+<section id="install">
+<h2>Install it in a minute</h2>
+<ol class="steps">
+<li>Download Nursi and open the file.</li>
+<li>Drag Nursi to Applications, then open it. A coffee cup appears in your menu bar.</li>
+<li>If macOS says it can't check the app, open System Settings, choose Privacy &amp; Security, scroll down and choose Open Anyway. You only do this once.</li>
+<li>Click the cup and pick a time. Right-click it to start or stop in one go.</li>
+</ol>
+</section>
+
+<section>
+<h2>Questions</h2>
+<div class="grid">
+<div><h3>Is Nursi free?</h3><p>Yes. There's nothing to buy, and no account to make.</p></div>
+<div><h3>How is it different from Amphetamine?</h3><p>Both keep a Mac awake with sessions and rules. Nursi adds sessions that follow a terminal command, a list of everything blocking sleep, and a heat limit for closed-lid use.</p></div>
+<div><h3>Why does it ask for my location?</h3><p>Only if you make a Wi-Fi rule. macOS treats the network name as location data. Nursi never stores or sends your location.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Let the long job finish</h2>
+<p class="lede">Start a session before you walk away.</p>
+<p style="margin-top:1.5rem"><a class="button" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg">Download for Mac</a></p>
+</section>
+</main>
+<footer class="wrap">
+<p>© 2026 Ebn Sina</p>
+<a href="about.html">About</a>
+<a href="https://github.com/ebnsina/nursi">Source code</a>
+<a href="https://github.com/ebnsina/nursi/issues">Report a problem</a>
+</footer>
+</body>
+</html>

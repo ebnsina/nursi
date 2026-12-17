@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ATSApplicationFontsPath</key>
+	<string>.</string>
+	<key>CFBundleIconFile</key>
+	<string>Nursi</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Nursi checks which Bluetooth devices are connected, for rules that use them.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Nursi checks whether a download is still running, so your Mac can sleep when it finishes.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>macOS shares the name of your Wi-Fi network only with apps allowed to use location. Nursi uses it for Wi-Fi rules and never stores or sends your location.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>macOS shares the name of your Wi-Fi network only with apps allowed to use location. Nursi uses it for Wi-Fi rules and never stores or sends your location.</string>
+</dict>
+</plist>
