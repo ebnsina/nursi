@@ -58,6 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
         self.panel = panel
         panel.makeKeyAndOrderFront(nil)
+        panel.startWithoutFocus()
     }
 
     private func showSettings() {
@@ -81,7 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             Task { @MainActor in self?.followState() }
         }
         let label = awake ? "Nursi: keeping this Mac awake" : "Nursi: this Mac is free to sleep"
-        item.button?.image = CupGlyph.menuBarImage(full: awake, label: label)
+        item.button?.image = CupGlyph.menuBarImage(awake: awake, label: label)
         item.button?.toolTip = label
     }
 

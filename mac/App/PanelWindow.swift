@@ -51,3 +51,13 @@ final class PanelWindow: NSPanel, NSWindowDelegate {
         onClose()
     }
 }
+
+extension NSWindow {
+    /// With Keyboard Navigation on, macOS draws a focus ring on the first control of every window it opens.
+    /// This waits for the Tab key instead.
+    func startWithoutFocus() {
+        makeFirstResponder(nil)
+        // SwiftUI picks its first control a moment after the window appears.
+        DispatchQueue.main.async { [weak self] in self?.makeFirstResponder(nil) }
+    }
+}
