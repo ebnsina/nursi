@@ -1,41 +1,32 @@
 <!doctype html>
 <html lang="en-US">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found: Nursi</title>
-<meta name="description" content="This page doesn't exist.">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Page not found: Nursi">
-<meta property="og:description" content="This page doesn't exist.">
-<meta property="og:url" content="https://ebnsina.github.io/nursi/404.html">
-<meta property="og:image" content="https://ebnsina.github.io/nursi/icon.png">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="/nursi/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/nursi/icon.png">
-<link rel="preload" href="/nursi/fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/nursi/style.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-<a class="logo" href="/nursi/"><img src="/nursi/icon.svg" width="28" height="28" alt="">Nursi</a>
-<a href="/nursi/about.html">About</a>
-<a href="https://github.com/ebnsina/nursi">GitHub</a>
-</header>
-<main id="main" class="wrap">
-<section class="prose">
-<h1 class="page">This page isn't here</h1>
-<p class="lede">The link may be old, or the address may have a typo.</p>
-<p><a class="button" href="/nursi/">Go to the home page</a></p>
-</section>
-</main>
-<footer class="wrap">
-<p>© 2026 Ebn Sina</p>
-<a href="/nursi/about.html">About</a>
-<a href="https://github.com/ebnsina/nursi">Source code</a>
-<a href="https://github.com/ebnsina/nursi/issues">Report a problem</a>
-</footer>
-</body>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>This page doesn’t exist | Nursi</title>
+		<link rel="icon" href="/nursi/icon.svg" type="image/svg+xml" />
+		<!-- Holds its own styles: it can be shown at any address, where a link to style.css would miss. -->
+		<style>
+			@font-face { font-family: 'Funnel Display'; src: url('/nursi/fonts/funnel-display.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+			:root { color-scheme: light dark; }
+			:root[data-theme='light'] { color-scheme: light; }
+			:root[data-theme='dark'] { color-scheme: dark; }
+			body { display: grid; place-content: center; justify-items: center; gap: 0.75rem; min-height: 100dvh; margin: 0; padding: 1.5rem; box-sizing: border-box; background: light-dark(#fafafa, #0f1013); color: light-dark(#151618, #f2f2f3); font: 1rem/1.6 system-ui, sans-serif; text-align: center; }
+			p, h1 { margin: 0; }
+			.code, h1 { font-family: 'Funnel Display', system-ui, sans-serif; font-weight: 700; }
+			.code { color: light-dark(#b45309, #f0a04b); font-size: clamp(5rem, 16vw, 9rem); letter-spacing: -0.04em; line-height: 1; }
+			h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+			a { margin-top: 0.75rem; padding: 0.6rem 1.25rem; background: #b45309; color: #fff; font-weight: 500; text-decoration: none; }
+		</style>
+		<script>
+			try { document.documentElement.dataset.theme = localStorage.getItem('nursi-theme') ?? ''; } catch {}
+		</script>
+	</head>
+	<body>
+		<p class="code">404</p>
+		<h1>This page doesn’t exist</h1>
+		<p>The link may be old or mistyped.</p>
+		<a href="/nursi/">Go to home</a>
+	</body>
 </html>

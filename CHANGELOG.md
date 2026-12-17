@@ -5,7 +5,7 @@
 - The rule editor no longer cuts off its left side when a rule has days and times.
 - The empty Rules page is centered.
 - With Keyboard Navigation on, windows no longer open with a control already focused. Press Tab to start.
-- The menu bar icon matches the app icon: amber while your Mac is kept awake.
+- The menu bar icon is an outlined coffee cup, with steam while your Mac is kept awake.
 
 ## 1.0.0
 

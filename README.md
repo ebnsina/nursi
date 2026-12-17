@@ -42,7 +42,7 @@ scripts/icon.sh       # redraws the app icon
 - `mac/Core`: the decisions, free of system calls where possible, and tested. Shared by the app and the command.
 - `mac/App`: system events, power control and the interface.
 - `mac/CLI`: the `nursi` command.
-- `site`: the website, plain HTML and CSS. Preview with `python3 -m http.server -d site`.
+- `site`: the website, plain HTML, CSS and one script. Preview with `python3 -m http.server -d site`.
 
 ## Deployment
 

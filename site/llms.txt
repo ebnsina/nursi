@@ -1,0 +1,27 @@
+# Nursi
+
+> Nursi is a free menu bar app for macOS 14 or later that keeps a Mac awake while something needs it, then lets it sleep. No account, no tracking, no network connections.
+
+A session can last for a set time, until a time of day, while an app is open, while a command runs, or while downloads finish. Rules start sessions on their own, based on apps, commands, displays, power, battery level, Wi-Fi, USB and Bluetooth devices, drives, sound output, processor load, and days and times. With the lid closed, Nursi lets the Mac sleep if it gets hot or the battery is low.
+
+## Command line
+
+Turn the command on in Nursi's settings with Copy Install Command.
+
+- `nursi start`: stay awake until stopped
+- `nursi start --for 90m`: for a set time (45m, 2h, 1h30m)
+- `nursi start --until 18:00`: until a time of day
+- `nursi start --app Safari`: while an app is open
+- `nursi start --pid 4242`: while a process runs
+- `nursi start --downloads`: while downloads finish
+- `nursi run -- make build`: run a command, awake until it ends; its output and exit code stay the same
+- `nursi stop`, `nursi status`, `nursi why`: end the session, see it, list everything keeping the Mac awake
+- Options for start and run: `--display on|off`, `--lid on|off`
+
+## Links
+
+- [Website](https://ebnsina.github.io/nursi/): features, install steps and questions
+- [About](https://ebnsina.github.io/nursi/about.html): the name, the maker and privacy
+- [Download](https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg): the latest version
+- [Source code](https://github.com/ebnsina/nursi)
+- [What's new](https://github.com/ebnsina/nursi/blob/main/CHANGELOG.md)

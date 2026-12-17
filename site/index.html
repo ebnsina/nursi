@@ -1,114 +1,398 @@
 <!doctype html>
 <html lang="en-US">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nursi: keep your Mac awake, free menu bar app</title>
-<meta name="description" content="Nursi is a free menu bar app that keeps your Mac awake while you work, then lets it sleep. No account, no tracking. For macOS 14 or later.">
-<link rel="canonical" href="https://ebnsina.github.io/nursi/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Nursi: keep your Mac awake, free menu bar app">
-<meta property="og:description" content="Nursi is a free menu bar app that keeps your Mac awake while you work, then lets it sleep. No account, no tracking. For macOS 14 or later.">
-<meta property="og:url" content="https://ebnsina.github.io/nursi/">
-<meta property="og:image" content="https://ebnsina.github.io/nursi/icon.png">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Nursi","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ebn Sina"},"url":"https://ebnsina.github.io/nursi/"}
-</script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
-<a class="logo" href="./"><img src="icon.svg" width="28" height="28" alt="">Nursi</a>
-<a href="about.html">About</a>
-<a href="https://github.com/ebnsina/nursi">GitHub</a>
-</header>
-<main id="main" class="wrap">
-<div class="hero">
-<div>
-<h1>Your Mac stays awake until the work is done.</h1>
-<p class="lede">Nursi is a free menu bar app that stops your Mac from sleeping during a build, a download or a talk, then lets it sleep when that ends.</p>
-<div class="actions"><a class="button" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg">Download for Mac</a><a class="button quiet" href="#install">How to install</a></div>
-<p class="small">macOS 14 or later, Apple silicon and Intel. No account.</p>
-</div>
-<div class="panel" role="img" aria-label="The Nursi panel: staying awake while make runs, with 1 hour 24 minutes left">
-<div class="top"><strong>Staying Awake</strong><span class="time">1:24:10</span></div>
-<div class="muted">Until 6:30 PM<br>While make runs</div>
-<div class="stop">Stop</div>
-<div class="label">Keep Awake For</div>
-<div class="keys"><span>15m</span><span>30m</span><span>1h</span><span>90m</span><span>2h</span><span>4h</span><span>8h</span><span>No limit</span></div>
-<div class="label">Also Keeping This Mac Awake</div>
-<div>Google Chrome<br>Sound is playing or recording</div>
-</div>
-</div>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Nursi: keep your Mac awake, free menu bar app</title>
+		<meta name="description" content="Nursi is a free menu bar app that keeps your Mac awake while you work, then lets it sleep. No account, no tracking. For macOS 14 or later." />
+		<link rel="canonical" href="https://ebnsina.github.io/nursi/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Nursi" />
+		<meta property="og:title" content="Nursi: keep your Mac awake, free menu bar app" />
+		<meta property="og:description" content="Nursi is a free menu bar app that keeps your Mac awake while you work, then lets it sleep. No account, no tracking. For macOS 14 or later." />
+		<meta property="og:url" content="https://ebnsina.github.io/nursi/" />
+		<meta property="og:image" content="https://ebnsina.github.io/nursi/img/og.png" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f12" />
+		<link rel="icon" href="icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="icon.png" />
+		<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="style.css" />
+		<script>
+			// Before anything is drawn, so a saved theme never flashes.
+			try {
+				const t = localStorage.getItem('nursi-theme');
+				if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+			} catch {}
+		</script>
+		<script src="script.js" defer></script>
+		<script type="application/ld+json">
+[
+	{
+		"@context": "https://schema.org",
+		"@type": "SoftwareApplication",
+		"name": "Nursi",
+		"applicationCategory": "UtilitiesApplication",
+		"operatingSystem": "macOS 14 or later",
+		"description": "A free menu bar app that keeps a Mac awake while something needs it, then lets it sleep.",
+		"url": "https://ebnsina.github.io/nursi/",
+		"downloadUrl": "https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg",
+		"offers": {
+			"@type": "Offer",
+			"price": "0",
+			"priceCurrency": "USD"
+		},
+		"author": {
+			"@type": "Person",
+			"name": "Ebn Sina"
+		}
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "Is Nursi free?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes, all of it. There is nothing to buy and no account to make."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Why does macOS say it can’t check the app?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nursi isn’t registered with Apple’s paid developer program, so macOS asks you to allow it once. Open System Settings, choose Privacy & Security, scroll down and choose Open Anyway."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Does it use a lot of battery?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nursi itself uses almost nothing. On battery it lets the display turn off as usual, because the display is what drains a laptop, and it lets the Mac sleep when the battery is low."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Can I close the lid?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes. Turn on “Stay awake with the lid closed”. If the Mac gets hot or the battery runs low, Nursi ends the session and lets it sleep."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Why does it ask for my location?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Only if you make a Wi-Fi rule. macOS treats the network’s name as location data. Nursi never stores or sends your location."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Does it work with Apple Shortcuts?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes. Shortcuts can start and stop a session. You can also set a keyboard shortcut in Nursi’s settings."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Which Macs does it run on?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Any Mac with macOS 14 or later, with Apple silicon or Intel."
+				}
+			}
+		]
+	}
+]
+		</script>
+	</head>
+	<body>
+		<svg style="display: none">
+			<symbol id="tick" viewBox="0 0 24 24"><path d="M5 14L8.5 17.5L19 6.5"/></symbol>
+			<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4V20M20 12H4"/></symbol>
+			<symbol id="moon" viewBox="0 0 24 24"><path d="M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z"/></symbol>
+			<symbol id="sun" viewBox="0 0 24 24"><path d="M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z"/><path d="M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714"/></symbol>
+			<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.5C9.5 8.11929 10.6193 7 12 7C13.3807 7 14.5 8.11929 14.5 9.5C14.5 10.3569 14.0689 11.1131 13.4117 11.5636C12.7283 12.0319 12 12.6716 12 13.5"/><path d="M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z"/></symbol>
+			<symbol id="menu-i" viewBox="0 0 24 24"><path d="M4 5L20 5"/><path d="M4 12L20 12"/><path d="M4 19L20 19"/></symbol>
+			<symbol id="down" viewBox="0 0 24 24"><path d="M16.9504 12.1817C17.1981 12.814 16.5076 13.5726 15.1267 15.0899C13.6702 16.6902 12.9201 17.4904 12 17.5C11.0799 17.4904 10.3298 16.6902 8.87331 15.0899C7.49239 13.5726 6.80193 12.814 7.04964 12.1817C7.05868 12.1586 7.06851 12.1359 7.0791 12.1135C7.34928 11.542 8.24477 11.5029 10 11.5002V4.99998C10 4.53501 10 4.30253 10.0511 4.11179C10.1898 3.59414 10.5941 3.1898 11.1118 3.05111C11.3025 3 11.535 3 12 3C12.4649 3 12.6974 3 12.8882 3.05111C13.4058 3.1898 13.8102 3.59414 13.9489 4.11179C14 4.30253 14 4.53501 14 4.99998V11.5002C15.7552 11.5029 16.6507 11.542 16.9209 12.1135C16.9315 12.1359 16.9413 12.1586 16.9504 12.1817Z"/><path d="M5.00006 21H19.0001"/></symbol>
+			<symbol id="term" viewBox="0 0 24 24"><path d="M7.5 7.5L8.72654 8.55719C9.24218 9.00163 9.5 9.22386 9.5 9.5C9.5 9.77614 9.24218 9.99836 8.72654 10.4428L7.5 11.5"/><path d="M11.5 12.5H15.5"/><path d="M12 21C15.7497 21 17.6246 21 18.9389 20.0451C19.3634 19.7367 19.7367 19.3634 20.0451 18.9389C21 17.6246 21 15.7497 21 12C21 8.25027 21 6.3754 20.0451 5.06107C19.7367 4.6366 19.3634 4.26331 18.9389 3.95491C17.6246 3 15.7497 3 12 3C8.25027 3 6.3754 3 5.06107 3.95491C4.6366 4.26331 4.26331 4.6366 3.95491 5.06107C3 6.3754 3 8.25027 3 12C3 15.7497 3 17.6246 3.95491 18.9389C4.26331 19.3634 4.6366 19.7367 5.06107 20.0451C6.3754 21 8.25027 21 12 21Z"/></symbol>
+			<symbol id="rules" viewBox="0 0 24 24"><path d="M13 4L3 4"/><path d="M11 19L3 19"/><path d="M21 19L17 19"/><path d="M21 11.5L11 11.5"/><path d="M21 4L19 4"/><path d="M5 11.5L3 11.5"/><path d="M14.5 2C14.9659 2 15.1989 2 15.3827 2.07612C15.6277 2.17761 15.8224 2.37229 15.9239 2.61732C16 2.80109 16 3.03406 16 3.5L16 4.5C16 4.96594 16 5.19891 15.9239 5.38268C15.8224 5.62771 15.6277 5.82239 15.3827 5.92388C15.1989 6 14.9659 6 14.5 6C14.0341 6 13.8011 6 13.6173 5.92388C13.3723 5.82239 13.1776 5.62771 13.0761 5.38268C13 5.19891 13 4.96594 13 4.5L13 3.5C13 3.03406 13 2.80109 13.0761 2.61732C13.1776 2.37229 13.3723 2.17761 13.6173 2.07612C13.8011 2 14.0341 2 14.5 2Z"/><path d="M12.5 17C12.9659 17 13.1989 17 13.3827 17.0761C13.6277 17.1776 13.8224 17.3723 13.9239 17.6173C14 17.8011 14 18.0341 14 18.5L14 19.5C14 19.9659 14 20.1989 13.9239 20.3827C13.8224 20.6277 13.6277 20.8224 13.3827 20.9239C13.1989 21 12.9659 21 12.5 21C12.0341 21 11.8011 21 11.6173 20.9239C11.3723 20.8224 11.1776 20.6277 11.0761 20.3827C11 20.1989 11 19.9659 11 19.5L11 18.5C11 18.0341 11 17.8011 11.0761 17.6173C11.1776 17.3723 11.3723 17.1776 11.6173 17.0761C11.8011 17 12.0341 17 12.5 17Z"/><path d="M9.5 9.5C9.96594 9.5 10.1989 9.5 10.3827 9.57612C10.6277 9.67761 10.8224 9.87229 10.9239 10.1173C11 10.3011 11 10.5341 11 11L11 12C11 12.4659 11 12.6989 10.9239 12.8827C10.8224 13.1277 10.6277 13.3224 10.3827 13.4239C10.1989 13.5 9.96594 13.5 9.5 13.5C9.03406 13.5 8.80109 13.5 8.61732 13.4239C8.37229 13.3224 8.17761 13.1277 8.07612 12.8827C8 12.6989 8 12.4659 8 12L8 11C8 10.5341 8 10.3011 8.07612 10.1173C8.17761 9.87229 8.37229 9.67761 8.61732 9.57612C8.80109 9.5 9.03406 9.5 9.5 9.5Z"/></symbol>
+			<symbol id="pencil" viewBox="0 0 24 24"><path d="M14.0737 3.88545C14.8189 3.07808 15.1915 2.6744 15.5874 2.43893C16.5427 1.87076 17.7191 1.85309 18.6904 2.39232C19.0929 2.6158 19.4769 3.00812 20.245 3.79276C21.0131 4.5774 21.3972 4.96972 21.6159 5.38093C22.1438 6.37312 22.1265 7.57479 21.5703 8.5507C21.3398 8.95516 20.9446 9.33578 20.1543 10.097L10.7506 19.1543C9.25288 20.5969 8.504 21.3182 7.56806 21.6837C6.63212 22.0493 5.6032 22.0224 3.54536 21.9686L3.26538 21.9613C2.63891 21.9449 2.32567 21.9367 2.14359 21.73C1.9615 21.5234 1.98636 21.2043 2.03608 20.5662L2.06308 20.2197C2.20301 18.4235 2.27297 17.5255 2.62371 16.7182C2.97444 15.9109 3.57944 15.2555 4.78943 13.9445L14.0737 3.88545Z"/><path d="M13 4L20 11"/><path d="M14 22L22 22"/></symbol>
+			<symbol id="past" viewBox="0 0 24 24"><path d="M11.0065 21H9.60546C6.02021 21 4.22759 21 3.11379 19.865C2 18.7301 2 16.9034 2 13.25C2 9.59661 2 7.76992 3.11379 6.63496C4.22759 5.5 6.02021 5.5 9.60546 5.5H13.4082C16.9934 5.5 18.7861 5.5 19.8999 6.63496C20.7568 7.50819 20.9544 8.7909 21 11"/><path d="M18.85 18.85L17.5 17.95V15.7M13 17.5C13 19.9853 15.0147 22 17.5 22C19.9853 22 22 19.9853 22 17.5C22 15.0147 19.9853 13 17.5 13C15.0147 13 13 15.0147 13 17.5Z"/><path d="M16 5.5L15.9007 5.19094C15.4056 3.65089 15.1581 2.88087 14.5689 2.44043C13.9796 2 13.197 2 11.6316 2H11.3684C9.80304 2 9.02036 2 8.43111 2.44043C7.84186 2.88087 7.59436 3.65089 7.09934 5.19094L7 5.5"/></symbol>
+			<symbol id="dash" viewBox="0 0 24 24"><path d="M13.6903 19.4567C13.5 18.9973 13.5 18.4149 13.5 17.25C13.5 16.0851 13.5 15.5027 13.6903 15.0433C13.944 14.4307 14.4307 13.944 15.0433 13.6903C15.5027 13.5 16.0851 13.5 17.25 13.5C18.4149 13.5 18.9973 13.5 19.4567 13.6903C20.0693 13.944 20.556 14.4307 20.8097 15.0433C21 15.5027 21 16.0851 21 17.25C21 18.4149 21 18.9973 20.8097 19.4567C20.556 20.0693 20.0693 20.556 19.4567 20.8097C18.9973 21 18.4149 21 17.25 21C16.0851 21 15.5027 21 15.0433 20.8097C14.4307 20.556 13.944 20.0693 13.6903 19.4567Z"/><path d="M13.6903 8.95671C13.5 8.49728 13.5 7.91485 13.5 6.75C13.5 5.58515 13.5 5.00272 13.6903 4.54329C13.944 3.93072 14.4307 3.44404 15.0433 3.1903C15.5027 3 16.0851 3 17.25 3C18.4149 3 18.9973 3 19.4567 3.1903C20.0693 3.44404 20.556 3.93072 20.8097 4.54329C21 5.00272 21 5.58515 21 6.75C21 7.91485 21 8.49728 20.8097 8.95671C20.556 9.56928 20.0693 10.056 19.4567 10.3097C18.9973 10.5 18.4149 10.5 17.25 10.5C16.0851 10.5 15.5027 10.5 15.0433 10.3097C14.4307 10.056 13.944 9.56928 13.6903 8.95671Z"/><path d="M3.1903 19.4567C3 18.9973 3 18.4149 3 17.25C3 16.0851 3 15.5027 3.1903 15.0433C3.44404 14.4307 3.93072 13.944 4.54329 13.6903C5.00272 13.5 5.58515 13.5 6.75 13.5C7.91485 13.5 8.49728 13.5 8.95671 13.6903C9.56928 13.944 10.056 14.4307 10.3097 15.0433C10.5 15.5027 10.5 16.0851 10.5 17.25C10.5 18.4149 10.5 18.9973 10.3097 19.4567C10.056 20.0693 9.56928 20.556 8.95671 20.8097C8.49728 21 7.91485 21 6.75 21C5.58515 21 5.00272 21 4.54329 20.8097C3.93072 20.556 3.44404 20.0693 3.1903 19.4567Z"/><path d="M3.1903 8.95671C3 8.49728 3 7.91485 3 6.75C3 5.58515 3 5.00272 3.1903 4.54329C3.44404 3.93072 3.93072 3.44404 4.54329 3.1903C5.00272 3 5.58515 3 6.75 3C7.91485 3 8.49728 3 8.95671 3.1903C9.56928 3.44404 10.056 3.93072 10.3097 4.54329C10.5 5.00272 10.5 5.58515 10.5 6.75C10.5 7.91485 10.5 8.49728 10.3097 8.95671C10.056 9.56928 9.56928 10.056 8.95671 10.3097C8.49728 10.5 7.91485 10.5 6.75 10.5C5.58515 10.5 5.00272 10.5 4.54329 10.3097C3.93072 10.056 3.44404 9.56928 3.1903 8.95671Z"/></symbol>
+			<symbol id="show" viewBox="0 0 24 24"><path d="M2.5 11C2.5 13.8284 2.5 15.2426 3.37868 16.1213C4.25736 17 5.67157 17 8.5 17H15.5C18.3284 17 19.7426 17 20.6213 16.1213C21.5 15.2426 21.5 13.8284 21.5 11V8C21.5 5.17157 21.5 3.75736 20.6213 2.87868C19.7426 2 18.3284 2 15.5 2H8.5C5.67157 2 4.25736 2 3.37868 2.87868C2.5 3.75736 2.5 5.17157 2.5 8V11Z"/><path d="M7 22L12.0001 19L17 22"/><path d="M12 17V22"/></symbol>
+			<symbol id="film" viewBox="0 0 24 24"><path d="M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z"/><path d="M2.5 7H21.5"/><path d="M2.5 17H21.5"/><path d="M12 17L12 7"/><path d="M8 7L8 3M16 7L16 3"/><path d="M8 21L8 17M16 21L16 17"/></symbol>
+			<symbol id="laptop" viewBox="0 0 24 24"><path d="M20.4999 16.5V8.5C20.4999 6.14298 20.4999 4.96447 19.7676 4.23223C19.0354 3.5 17.8569 3.5 15.4999 3.5H8.49988C6.14286 3.5 4.96434 3.5 4.23211 4.23223C3.49988 4.96447 3.49988 6.14298 3.49988 8.5V16.5"/><path d="M21.9841 20.5H2.01567C1.63273 20.5 1.38367 20.1088 1.55493 19.7764L3.49988 16.5H20.4999L22.4448 19.7764C22.6161 20.1088 22.367 20.5 21.9841 20.5Z"/></symbol>
+			<symbol id="shield" viewBox="0 0 24 24"><path d="M18.7088 3.49534C16.8165 2.55382 14.5009 2 12 2C9.4991 2 7.1835 2.55382 5.29116 3.49534C4.36318 3.95706 3.89919 4.18792 3.4496 4.91378C3 5.63965 3 6.34248 3 7.74814V11.2371C3 16.9205 7.54236 20.0804 10.173 21.4338C10.9067 21.8113 11.2735 22 12 22C12.7265 22 13.0933 21.8113 13.8269 21.4338C16.4576 20.0804 21 16.9205 21 11.2371L21 7.74814C21 6.34249 21 5.63966 20.5504 4.91378C20.1008 4.18791 19.6368 3.95706 18.7088 3.49534Z"/></symbol>
+			<symbol id="two-sheets" viewBox="0 0 24 24"><path d="M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z"/><path d="M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5"/></symbol>
+			<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8V12L14 14"/></symbol>
+			<symbol id="battery" viewBox="0 0 24 24"><path d="M2 12C2 9.17157 2 7.75736 2.87868 6.87868C3.75736 6 5.17157 6 8 6H13C15.8284 6 17.2426 6 18.1213 6.87868C19 7.75736 19 9.17157 19 12C19 14.8284 19 16.2426 18.1213 17.1213C17.2426 18 15.8284 18 13 18H8C5.17157 18 3.75736 18 2.87868 17.1213C2 16.2426 2 14.8284 2 12Z"/><path d="M10.8282 9L9.08572 11.1749C8.89899 11.4079 9.03283 11.7433 9.33733 11.8053L11.1627 12.1773C11.4873 12.2434 11.6111 12.6147 11.3842 12.8413L9.22216 15"/><path d="M19 9.5L20.0272 9.6712C20.7085 9.78475 21.0491 9.84152 21.3076 10.0067C21.5618 10.1691 21.7612 10.4044 21.8796 10.6819C22 10.964 22 11.3093 22 12C22 12.6907 22 13.036 21.8796 13.3181C21.7612 13.5956 21.5618 13.8309 21.3076 13.9933C21.0491 14.1585 20.7085 14.2153 20.0272 14.3288L19 14.5"/></symbol>
+		</svg>
 
-<section>
-<ul class="facts">
-<li><b>1.3 MB</b>to download</li>
-<li><b>12 MB</b>of memory in the menu bar</li>
-<li><b>0.00 s</b>of processor time in a one-minute session</li>
-</ul>
-<p class="small">Measured on an Apple silicon Mac running macOS 27.3, with the panel closed and no rules set.</p>
-</section>
+		<a class="skip" href="#main">Skip to content</a>
 
-<section>
-<h2>Awake for a reason, not by accident</h2>
-<p class="lede">Every session ends on its own, or tells you why it's still on.</p>
-<div class="grid">
-<div><h3>Stay awake until it ends</h3><p>Pick a length or a time of day. Or tie it to something: an open app, a running command, or the downloads in progress.</p></div>
-<div><h3>Rules that start by themselves</h3><p>Plug in a display, join the office Wi-Fi, open Keynote. Combine apps, devices, drives, battery, processor load and days of the week.</p></div>
-<div><h3>Closed lid, without the hot bag</h3><p>Keep working with the lid shut. If the Mac gets hot or the battery runs low, Nursi ends the session and lets it sleep.</p></div>
-<div><h3>Easy on the battery</h3><p>Unplug, and your work carries on while the screen turns off as usual. Giving a talk? One click keeps it on.</p></div>
-<div><h3>See what's keeping it awake</h3><p>The panel lists every app holding off sleep, not only Nursi. History shows when each session ended and why.</p></div>
-<div><h3>Nothing leaves your Mac</h3><p>No account, no ads, no tracking. Nursi makes no network connections at all.</p></div>
-</div>
-</section>
+		<header class="head">
+			<div class="bar">
+				<a class="brand" href="#top"><img src="icon.svg" alt="" width="26" height="26" /> Nursi</a>
+				<nav class="nav" aria-label="Main"><a href="#try">Try it</a><a href="#app">The app</a><a href="#for">Who it’s for</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
+				<a class="cta small" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg">Download</a>
+				<button type="button" class="menu-open" popovertarget="menu" aria-label="Menu"><svg class="i"><use href="#menu-i" /></svg></button>
+			</div>
+		</header>
+		<nav class="menu" id="menu" popover aria-label="Menu"><a href="#try">Try it</a><a href="#app">The app</a><a href="#for">Who it’s for</a><a href="#install">Install</a><a href="#faq">Questions</a></nav>
 
-<section>
-<h2>Put <code>nursi run</code> in front of any slow command</h2>
-<p class="lede">Your Mac stays awake until the command finishes. Its output and exit code stay the same.</p>
-<pre><code>nursi run -- make build       # awake until the build ends
-nursi start --for 90m         # a set time
-nursi start --until 18:00     # a time of day
-nursi start --app Keynote     # while an app is open
-nursi why                     # what is keeping this Mac awake?</code></pre>
-<p class="small">To turn on the command, open Nursi's Settings and choose Copy Install Command. You can also set a keyboard shortcut there, or use Nursi's actions in Apple Shortcuts.</p>
-</section>
+		<main id="main" tabindex="-1">
+			<section class="hero" id="top" aria-labelledby="hero-title">
+				<div class="stage">
+					<div class="wrap hero-text">
+						<h1 id="hero-title"><span class="word" style="--i: 0">Your</span> <span class="word" style="--i: 1">Mac</span> <span class="word" style="--i: 2">stays</span> <span class="word" style="--i: 3">awake</span> <span class="light"><span class="word" style="--i: 4">until</span> <span class="word" style="--i: 5">the</span> <span class="word" style="--i: 6">work</span> <span class="word" style="--i: 7">is</span> <span class="word" style="--i: 8">done.</span></span></h1>
+						<p class="lede">Nursi is a free menu bar app that stops your Mac from sleeping during a build, a download or a talk. When that ends, your Mac sleeps again.</p>
+						<div class="actions">
+							<a class="cta big" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg"><svg class="i"><use href="#down" /></svg> Download for Mac</a>
+							<span class="soon">macOS 14 or later. No account.</span>
+						</div>
+					</div>
+				</div>
+				<div class="wrap">
+					<div class="macbook">
+						<div class="lid">
+							<div class="screen">
+								<i class="notch"></i>
+								<div class="menubar" aria-hidden="true"><b>Finder</b><i>File</i><i>Edit</i><i>View</i><span><svg viewBox="0 0 18 18"><g transform="matrix(1 0 0 -1 0 18)"><path d="M2.5 10.5h10V6a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3zM12.5 9.3c4.1.3 4.1-4.3 0-4.1M4.4 13c1.5 1.3-1.5 2.5 0 3.8M7.5 13c1.5 1.3-1.5 2.5 0 3.8M10.6 13c1.5 1.3-1.5 2.5 0 3.8"/></g></svg></span>Thu 3:20 PM</div>
+								<img class="on-light window" src="img/rules-light.webp" width="1240" height="1176" alt="Nursi’s rules: At my desk, Presenting, Nightly backup and more." /><img class="on-dark window" src="img/rules-dark.webp" width="1240" height="1176" loading="lazy" alt="Nursi’s rules: At my desk, Presenting, Nightly backup and more." />
+								<img class="on-light drop" src="img/panel-light.webp" width="640" height="958" alt="The Nursi panel under its coffee cup in the menu bar: staying awake while make runs." /><img class="on-dark drop" src="img/panel-dark.webp" width="640" height="958" loading="lazy" alt="The Nursi panel under its coffee cup in the menu bar: staying awake while make runs." />
+							</div>
+						</div>
+						<div class="base"></div>
+					</div>
+				</div>
+			</section>
 
-<section id="install">
-<h2>Install it in a minute</h2>
-<ol class="steps">
-<li>Download Nursi and open the file.</li>
-<li>Drag Nursi to Applications, then open it. A coffee cup appears in your menu bar.</li>
-<li>If macOS says it can't check the app, open System Settings, choose Privacy &amp; Security, scroll down and choose Open Anyway. You only do this once.</li>
-<li>Click the cup and pick a time. Right-click it to start or stop in one go.</li>
-</ol>
-</section>
+			<section class="band" id="try" aria-labelledby="try-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#term" /></svg> Try it</span>
+						<h2 id="try-title">Say what to wait for. <span class="light">Get the command.</span></h2>
+						<p class="lede">You can start a session from Terminal too. Choose below and copy the result.</p>
+					</header>
+					<form class="try guides" id="builder">
+						<fieldset class="kinds">
+							<legend class="hidden">Stay awake for</legend>
+							<label><input type="radio" name="end" value="run" checked /><svg class="i"><use href="#term" /></svg><span>Command</span></label>
+							<label><input type="radio" name="end" value="for" /><svg class="i"><use href="#clock" /></svg><span>Timer</span></label>
+							<label><input type="radio" name="end" value="until" /><svg class="i"><use href="#sun" /></svg><span>Until</span></label>
+							<label><input type="radio" name="end" value="app" /><svg class="i"><use href="#dash" /></svg><span>App</span></label>
+							<label><input type="radio" name="end" value="downloads" /><svg class="i"><use href="#down" /></svg><span>Downloads</span></label>
+						</fieldset>
+						<div class="detail">
+							<label class="value" data-for="run"><span>Run</span><input name="run" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="make build" /></label>
+							<div class="value" data-for="for" hidden><span id="length">For</span><div class="lengths" role="radiogroup" aria-labelledby="length"><label><input type="radio" name="for" value="30" aria-label="30 minutes" />30m</label><label><input type="radio" name="for" value="60" aria-label="1 hour" />1h</label><label><input type="radio" name="for" value="90" aria-label="90 minutes" checked />90m</label><label><input type="radio" name="for" value="120" aria-label="2 hours" />2h</label><label><input type="radio" name="for" value="240" aria-label="4 hours" />4h</label><label><input type="radio" name="for" value="480" aria-label="8 hours" />8h</label></div></div>
+							<label class="value" data-for="until" hidden><span>Until</span><input name="until" type="time" value="18:00" required /></label>
+							<label class="value" data-for="app" hidden><span>While</span><input name="app" type="text" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Name of the app" placeholder="Keynote" /></label>
+							<p class="value" data-for="downloads" hidden>Waits for the downloads in progress.</p>
+							<div class="switches">
+								<label class="switch"><input type="checkbox" name="display" />Display on</label>
+								<label class="switch"><input type="checkbox" name="lid" />Lid closed</label>
+							</div>
+						</div>
+						<div class="made">
+							<output><code id="command">nursi run -- make build</code><span id="plain">Your Mac stays awake until the command ends. The display can turn off.</span></output>
+							<button type="button" class="cta" id="copy"><svg class="i"><use href="#two-sheets" /></svg> <span aria-live="polite">Copy</span></button>
+						</div>
+					</form>
+					<p class="after">To turn on the <code>nursi</code> command, open Nursi’s settings and choose Copy Install Command.</p>
+				</div>
+			</section>
 
-<section>
-<h2>Questions</h2>
-<div class="grid">
-<div><h3>Is Nursi free?</h3><p>Yes. There's nothing to buy, and no account to make.</p></div>
-<div><h3>How is it different from Amphetamine?</h3><p>Both keep a Mac awake with sessions and rules. Nursi adds sessions that follow a terminal command, a list of everything blocking sleep, and a heat limit for closed-lid use.</p></div>
-<div><h3>Why does it ask for my location?</h3><p>Only if you make a Wi-Fi rule. macOS treats the network name as location data. Nursi never stores or sends your location.</p></div>
-</div>
-</section>
+			<section class="band tint" id="app" aria-labelledby="app-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#dash" /></svg> The app</span>
+						<h2 id="app-title">Awake for a reason, <span class="light">not by accident.</span></h2>
+						<p class="lede">Every session can end on its own, and you can always see why one is still on.</p>
+					</header>
+					<div class="tour">
+						<div class="tabs" role="tablist" aria-labelledby="app-title">
+							<a href="#app-panel" role="tab" id="app-panel-tab" aria-controls="app-panel"><svg class="i"><use href="#dash" /></svg> Panel</a>
+							<a href="#app-rules" role="tab" id="app-rules-tab" aria-controls="app-rules"><svg class="i"><use href="#rules" /></svg> Rules</a>
+							<a href="#app-editor" role="tab" id="app-editor-tab" aria-controls="app-editor"><svg class="i"><use href="#pencil" /></svg> Rule editor</a>
+							<a href="#app-history" role="tab" id="app-history-tab" aria-controls="app-history"><svg class="i"><use href="#past" /></svg> History</a>
+							<a href="#app-battery" role="tab" id="app-battery-tab" aria-controls="app-battery"><svg class="i"><use href="#battery" /></svg> Battery and heat</a>
+						</div>
+						<div class="panel" role="tabpanel" id="app-panel" aria-labelledby="app-panel-tab">
+							<div class="say"><h3>Start and stop in one click</h3><p>Open the cup in the menu bar and pick a length, a time of day, or something to wait for.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Time left, and what it waits for</li><li><svg class="i"><use href="#tick" /></svg>Everything else keeping your Mac awake</li><li><svg class="i"><use href="#tick" /></svg>Right-click the cup to start or stop</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/panel-light.webp" width="640" height="958" loading="lazy" alt="The Nursi panel: awake until a set time and while make runs, with the apps that also keep the Mac awake." /><img class="on-dark" src="img/panel-dark.webp" width="640" height="958" loading="lazy" alt="The Nursi panel: awake until a set time and while make runs, with the apps that also keep the Mac awake." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-rules" aria-labelledby="app-rules-tab">
+							<div class="say"><h3>Awake when you need it, by itself</h3><p>A rule starts a session when things you choose are true, and ends it when they stop.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Apps, commands and drives</li><li><svg class="i"><use href="#tick" /></svg>Power, displays and Wi-Fi</li><li><svg class="i"><use href="#tick" /></svg>Days and times</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/rules-light.webp" width="1240" height="1176" loading="lazy" alt="The Rules page with five rules, such as At my desk and Presenting." /><img class="on-dark" src="img/rules-dark.webp" width="1240" height="1176" loading="lazy" alt="The Rules page with five rules, such as At my desk and Presenting." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-editor" aria-labelledby="app-editor-tab">
+							<div class="say"><h3>Put conditions together</h3><p>Keynote in front, on a weekday, with a display connected. All of them have to be true.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Pick apps from a list</li><li><svg class="i"><use href="#tick" /></svg>Mix as many conditions as you need</li><li><svg class="i"><use href="#tick" /></svg>Choose the display and lid for each rule</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/editor-light.webp" width="1000" height="1024" loading="lazy" alt="The rule editor with three conditions: Keynote in front, weekdays 9 to 5, and an external display." /><img class="on-dark" src="img/editor-dark.webp" width="1000" height="1024" loading="lazy" alt="The rule editor with three conditions: Keynote in front, weekdays 9 to 5, and an external display." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-history" aria-labelledby="app-history-tab">
+							<div class="say"><h3>Know why it stopped</h3><p>Every finished session, with when it started, how long it ran and why it ended.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Ended by itself, or by you</li><li><svg class="i"><use href="#tick" /></svg>Stopped for a low battery</li><li><svg class="i"><use href="#tick" /></svg>Stopped because the Mac was hot</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/history-light.webp" width="1240" height="1176" loading="lazy" alt="The History page: past sessions with their start, length and the reason each one ended." /><img class="on-dark" src="img/history-dark.webp" width="1240" height="1176" loading="lazy" alt="The History page: past sessions with their start, length and the reason each one ended." /></div>
+						</div>
+						<div class="panel" role="tabpanel" id="app-battery" aria-labelledby="app-battery-tab">
+							<div class="say"><h3>Unplugged, it goes easy</h3><p>On battery your work carries on while the display turns off as usual.</p><ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Sleeps when the battery is low</li><li><svg class="i"><use href="#tick" /></svg>Sleeps if it gets hot with the lid closed</li><li><svg class="i"><use href="#tick" /></svg>Every limit is yours to change</li></ul></div>
+							<div class="desk"><img class="on-light" src="img/settings-light.webp" width="1240" height="1176" loading="lazy" alt="Settings, with the options for battery and heat." /><img class="on-dark" src="img/settings-dark.webp" width="1240" height="1176" loading="lazy" alt="Settings, with the options for battery and heat." /></div>
+						</div>
+					</div>
+				</div>
+			</section>
 
-<section>
-<h2>Let the long job finish</h2>
-<p class="lede">Start a session before you walk away.</p>
-<p style="margin-top:1.5rem"><a class="button" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg">Download for Mac</a></p>
-</section>
-</main>
-<footer class="wrap">
-<p>© 2026 Ebn Sina</p>
-<a href="about.html">About</a>
-<a href="https://github.com/ebnsina/nursi">Source code</a>
-<a href="https://github.com/ebnsina/nursi/issues">Report a problem</a>
-</footer>
-</body>
+			<section class="band" id="for" aria-labelledby="for-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#laptop" /></svg> Who it’s for</span>
+						<h2 id="for-title">For anything longer <span class="light">than your sleep timer.</span></h2>
+						<p class="lede">If it has to finish while you’re away from the keyboard, Nursi waits with it.</p>
+					</header>
+					<ul class="cards">
+						<li class="card" style="--tone: var(--t-blue)">
+							<h3><span class="box"><svg class="i"><use href="#term" /></svg></span>Developers</h3>
+							<p>Builds, tests and long scripts.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Awake until a command ends</li><li><svg class="i"><use href="#tick" /></svg>Same output and exit code</li><li><svg class="i"><use href="#tick" /></svg>Easy to put in a script</li></ul>
+						</li>
+						<li class="card" style="--tone: var(--t-amber)">
+							<h3><span class="box"><svg class="i"><use href="#show" /></svg></span>Presenters</h3>
+							<p>Talks, demos and lessons.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>The display stays on</li><li><svg class="i"><use href="#tick" /></svg>A rule for Keynote</li><li><svg class="i"><use href="#tick" /></svg>A rule for a second display</li></ul>
+						</li>
+						<li class="card" style="--tone: var(--t-violet)">
+							<h3><span class="box"><svg class="i"><use href="#film" /></svg></span>Big files</h3>
+							<p>Renders, backups and downloads.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Awake while an app is open</li><li><svg class="i"><use href="#tick" /></svg>Awake while downloads finish</li><li><svg class="i"><use href="#tick" /></svg>A rule for a connected drive</li></ul>
+						</li>
+						<li class="card" style="--tone: var(--t-emerald)">
+							<h3><span class="box"><svg class="i"><use href="#laptop" /></svg></span>Closed lid</h3>
+							<p>Closed on the desk, still working.</p>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>Keeps running, lid shut</li><li><svg class="i"><use href="#tick" /></svg>Sleeps if the Mac gets hot</li><li><svg class="i"><use href="#tick" /></svg>Sleeps on low battery</li></ul>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="band tint" id="install" aria-labelledby="install-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#down" /></svg> Install</span>
+						<h2 id="install-title">Ready in a minute. <span class="light">Three steps.</span></h2>
+					</header>
+					<ol class="steps">
+						<li><h3>Drag it to Applications</h3><p>Download Nursi, open the file, then drag the cup onto the Applications folder next to it.</p></li>
+						<li><h3>Open it and allow it once</h3><p>If macOS can’t check the app, go to System Settings, Privacy &amp; Security, and choose Open Anyway.</p></li>
+						<li><h3>Click the cup</h3><p>A coffee cup appears in your menu bar. Click it and pick a time. It steams while your Mac is kept awake.</p></li>
+					</ol>
+				</div>
+			</section>
+
+			<section class="band" id="free" aria-labelledby="free-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#shield" /></svg> Price</span>
+						<h2 id="free-title">Free, <span class="light">and light on your Mac.</span></h2>
+						<p class="lede">No trial, no paid version, no account.</p>
+					</header>
+					<div class="bill">
+						<div>
+							<h3>What you pay</h3>
+							<p class="price"><strong>$0</strong></p>
+							<p>Everything is included:</p>
+							<ul class="ticks two"><li><svg class="i"><use href="#tick" /></svg>Sessions and rules</li><li><svg class="i"><use href="#tick" /></svg>The nursi command</li><li><svg class="i"><use href="#tick" /></svg>Closed-lid use</li><li><svg class="i"><use href="#tick" /></svg>History</li><li><svg class="i"><use href="#tick" /></svg>Apple Shortcuts</li><li><svg class="i"><use href="#tick" /></svg>Keyboard shortcuts</li></ul>
+						</div>
+						<div>
+							<h3>What it costs your Mac</h3>
+							<div class="numbers">
+								<p>Download <strong>1.4 MB</strong></p>
+								<p>Memory, in the menu bar <strong>11 MB</strong></p>
+								<p>Processor time in a minute <strong>0.01 s</strong></p>
+							</div>
+							<p class="fine">Measured during a session on an Apple silicon Mac with macOS 27.3, with the panel closed and no rules.</p>
+						</div>
+						<div class="always">
+							<h3>Always</h3>
+							<ul class="ticks"><li><svg class="i"><use href="#tick" /></svg>No network connections</li><li><svg class="i"><use href="#tick" /></svg>No tracking</li><li><svg class="i"><use href="#tick" /></svg>No ads</li><li><svg class="i"><use href="#tick" /></svg>Source code on GitHub</li></ul>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="band tint" id="faq" aria-labelledby="faq-title">
+				<div class="wrap">
+					<header class="sec">
+						<span class="pill"><svg class="i"><use href="#help" /></svg> Questions</span>
+						<h2 id="faq-title">Before you <span class="light">download.</span></h2>
+					</header>
+					<div class="faq">
+						<details><summary>Is Nursi free? <svg class="i"><use href="#plus" /></svg></summary><p>Yes, all of it. There is nothing to buy and no account to make.</p></details>
+						<details><summary>Why does macOS say it can’t check the app? <svg class="i"><use href="#plus" /></svg></summary><p>Nursi isn’t registered with Apple’s paid developer program, so macOS asks you to allow it once. Open System Settings, choose Privacy &amp; Security, scroll down and choose Open Anyway.</p></details>
+						<details><summary>Does it use a lot of battery? <svg class="i"><use href="#plus" /></svg></summary><p>Nursi itself uses almost nothing. On battery it lets the display turn off as usual, because the display is what drains a laptop, and it lets the Mac sleep when the battery is low.</p></details>
+						<details><summary>Can I close the lid? <svg class="i"><use href="#plus" /></svg></summary><p>Yes. Turn on “Stay awake with the lid closed”. If the Mac gets hot or the battery runs low, Nursi ends the session and lets it sleep.</p></details>
+						<details><summary>Why does it ask for my location? <svg class="i"><use href="#plus" /></svg></summary><p>Only if you make a Wi-Fi rule. macOS treats the network’s name as location data. Nursi never stores or sends your location.</p></details>
+						<details><summary>Does it work with Apple Shortcuts? <svg class="i"><use href="#plus" /></svg></summary><p>Yes. Shortcuts can start and stop a session. You can also set a keyboard shortcut in Nursi’s settings.</p></details>
+						<details><summary>Which Macs does it run on? <svg class="i"><use href="#plus" /></svg></summary><p>Any Mac with macOS 14 or later, with Apple silicon or Intel.</p></details>
+					</div>
+				</div>
+			</section>
+
+			<section class="band" id="start" aria-labelledby="start-title">
+				<div class="wrap">
+					<div class="guides"><div class="closing">
+						<div class="closing-words">
+							<h2 id="start-title">Walk away. <span class="light">It will finish.</span></h2>
+							<p class="lede">Start a session before you leave your desk, and let your Mac sleep when the work is done.</p>
+							<a class="cta big" href="https://github.com/ebnsina/nursi/releases/latest/download/Nursi.dmg"><svg class="i"><use href="#down" /></svg> Download for Mac</a>
+						</div>
+						<ol class="chat" aria-label="A session in Terminal, as a chat">
+							<li class="me"><span class="avatar" role="img" aria-label="You:"><svg class="i"><use href="#term" /></svg></span><p><code>nursi start --for 90m</code></p></li>
+							<li><img src="icon.svg" alt="Nursi:" width="32" height="32" /><p>Keeping this Mac awake. Until 4:52 PM.</p></li>
+							<li class="me"><span class="avatar" role="img" aria-label="You:"><svg class="i"><use href="#term" /></svg></span><p><code>nursi stop</code></p></li>
+							<li><img src="icon.svg" alt="Nursi:" width="32" height="32" /><p>This Mac is free to sleep.</p></li>
+						</ol>
+					</div></div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="eclipse" aria-hidden="true"></div>
+			<div class="wrap phase">
+				<p class="phase-name">Nursi comes from <span class="light">nur, light.</span></p>
+				<p>The word is the same in Arabic and Turkish.</p>
+			</div>
+			<div class="wrap foot-grid">
+				<div class="about">
+					<a class="brand" href="#top"><img src="icon.svg" alt="" width="24" height="24" /> Nursi</a>
+					<p>A free menu bar app that keeps your Mac awake while something needs it, then lets it sleep. Made by Ebn Sina.</p>
+				</div>
+				<nav aria-label="Product">
+					<h2>Product</h2>
+					<ul><li><a href="#try">Try it</a></li><li><a href="#for">Who it’s for</a></li><li><a href="#install">Install</a></li><li><a href="#free">Price</a></li><li><a href="#faq">Questions</a></li></ul>
+				</nav>
+				<nav aria-label="The app">
+					<h2>The app</h2>
+					<ul><li><a href="#app-panel">Panel</a></li><li><a href="#app-rules">Rules</a></li><li><a href="#app-editor">Rule editor</a></li><li><a href="#app-history">History</a></li><li><a href="#app-battery">Battery and heat</a></li></ul>
+				</nav>
+				<nav aria-label="More">
+					<h2>More</h2>
+					<ul><li><a href="about.html">About</a></li><li><a href="https://github.com/ebnsina/nursi">Source code</a></li><li><a href="https://github.com/ebnsina/nursi/blob/main/CHANGELOG.md">What’s new</a></li><li><a href="https://github.com/ebnsina/nursi/issues">Report a problem</a></li></ul>
+				</nav>
+			</div>
+			<div class="wrap legal">
+				<p>© 2026 Ebn Sina</p>
+				<p>No cookies and no tracking on this page.</p>
+				<button type="button" id="theme" aria-label="Light or dark"><svg class="i on-light"><use href="#moon" /></svg><svg class="i on-dark"><use href="#sun" /></svg></button>
+			</div>
+		</footer>
+	</body>
 </html>
