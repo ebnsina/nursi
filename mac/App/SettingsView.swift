@@ -14,6 +14,27 @@ final class SettingsTabs: NSTabViewController {
         add("About", "info.circle", AboutView())
     }
 
+    private var becameKey: NSObjectProtocol?
+
+    /// macOS focuses the first control when the window first becomes active, which can be after it appears.
+    override func viewDidAppear() {
+        super.viewDidAppear()
+        guard becameKey == nil, let window = view.window else { return }
+        window.startWithoutFocus()
+        becameKey = NotificationCenter.default.addObserver(forName: NSWindow.didBecomeKeyNotification, object: window, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, let token = self.becameKey else { return }
+                NotificationCenter.default.removeObserver(token)
+                self.view.window?.startWithoutFocus()
+            }
+        }
+    }
+
+    override func tabView(_ tabView: NSTabView, didSelect item: NSTabViewItem?) {
+        super.tabView(tabView, didSelect: item)
+        view.window?.startWithoutFocus()
+    }
+
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("Not used") }
 
@@ -164,7 +185,7 @@ private struct HistoryView: View {
 
     var body: some View {
         if history.isEmpty {
-            ContentUnavailableView("No sessions yet", systemImage: "clock", description: Text("Finished sessions show up here, with the reason each one ended."))
+            ContentUnavailableView("No Sessions Yet", systemImage: "clock", description: Text("Finished sessions show up here, with the reason each one ended."))
         } else {
             Table(history) {
                 TableColumn("Session") { Text($0.label) }

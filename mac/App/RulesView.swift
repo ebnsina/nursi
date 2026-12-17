@@ -5,23 +5,31 @@ struct RulesView: View {
     @State private var editing: Rule?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text("Keep this Mac awake on its own, when things you choose are true.")
-                    .foregroundStyle(.secondary)
-                Spacer()
-                Button("New Rule") { editing = Rule() }
-            }
+        Group {
             if engine.settings.rules.isEmpty {
-                ContentUnavailableView("No rules yet", systemImage: "list.bullet",
-                                       description: Text("For example: stay awake while Keynote is in front, or on weekdays at your desk."))
-            } else {
-                List {
-                    ForEach($engine.settings.rules) { $rule in row($rule) }
+                ContentUnavailableView {
+                    Label("No Rules Yet", systemImage: "list.bullet")
+                } description: {
+                    Text("A rule keeps this Mac awake on its own. For example, while Keynote is in front, or on weekdays at your desk.")
+                } actions: {
+                    Button("New Rule") { editing = Rule() }
                 }
+            } else {
+                VStack(spacing: 12) {
+                    HStack {
+                        Text("Keep this Mac awake on its own, when things you choose are true.").foregroundStyle(.secondary)
+                        Spacer()
+                        Button("New Rule") { editing = Rule() }
+                    }
+                    List {
+                        ForEach($engine.settings.rules) { $rule in row($rule) }
+                    }
+                }
+                .padding(16)
             }
         }
-        .padding(16)
+        // The empty message is only as big as its text, so the page has to fill the window itself.
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .sheet(item: $editing) { rule in
             RuleEditor(rule: rule, sensors: engine.sensors) { saved in
                 if let index = engine.settings.rules.firstIndex(where: { $0.id == saved.id }) {
@@ -171,9 +179,10 @@ private struct ConditionEditor: View {
             }
             HStack {
                 DatePicker("From", selection: time($condition.from), displayedComponents: .hourAndMinute)
-                DatePicker("to", selection: time($condition.to), displayedComponents: .hourAndMinute)
+                Text("to")
+                DatePicker("To", selection: time($condition.to), displayedComponents: .hourAndMinute)
             }
-            .fixedSize()
+            .labelsHidden()
         }
     }
 
