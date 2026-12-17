@@ -9,7 +9,7 @@ func draw(_ pixels: Int) -> Data {
     let context = NSGraphicsContext(bitmapImageRep: bitmap)!
     NSGraphicsContext.current = context
     context.cgContext.scaleBy(x: CGFloat(pixels) / 1024, y: CGFloat(pixels) / 1024)
-    CupGlyph.drawTile(in: NSRect(x: 100, y: 100, width: 824, height: 824), amber: true, full: true)
+    CupGlyph.drawTile(in: NSRect(x: 100, y: 100, width: 824, height: 824))
     context.flushGraphics()
     return bitmap.representation(using: .png, properties: [:])!
 }

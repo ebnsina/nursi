@@ -1,9 +1,37 @@
 import AppKit
 
-/// Nursi's mark: a full, steaming cup while the Mac is kept awake, an empty one while it may sleep.
+/// Nursi's mark: a cup of coffee. Hot while the Mac is kept awake.
 enum CupGlyph {
-    /// Drawn on an 18 by 18 grid in the current color.
-    static func draw(full: Bool) {
+    /// An outlined cup for the menu bar, with steam while awake. It takes the menu bar's own color.
+    static func menuBarImage(awake: Bool, label: String) -> NSImage {
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+            draw(filled: false, steam: awake ? [4.4, 7.5, 10.6] : [], lineWidth: 1.3)
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = label
+        return image
+    }
+
+    /// The app icon: a white cup on an amber tile.
+    static func drawTile(in rect: NSRect) {
+        // Brand amber, #B45309, lit from above.
+        let light = NSColor(srgbRed: 0.878, green: 0.467, blue: 0.102, alpha: 1)
+        let amber = NSColor(srgbRed: 0.706, green: 0.325, blue: 0.035, alpha: 1)
+        let tile = NSBezierPath(roundedRect: rect, xRadius: rect.width * 0.225, yRadius: rect.width * 0.225)
+        NSGradient(starting: light, ending: amber)!.draw(in: tile, angle: -90)
+
+        let context = NSGraphicsContext.current!, scale = rect.width * 0.74 / 18
+        context.saveGraphicsState()
+        context.cgContext.translateBy(x: rect.midX - 9 * scale, y: rect.midY - 9 * scale)
+        context.cgContext.scaleBy(x: scale, y: scale)
+        NSColor.white.set()
+        draw(filled: true, steam: [5.5, 9.5], lineWidth: 1.4)
+        context.restoreGraphicsState()
+    }
+
+    /// Drawn on an 18 by 18 grid in the current color. `steam` is where each wave rises.
+    private static func draw(filled: Bool, steam: [CGFloat], lineWidth: CGFloat) {
         let cup = NSBezierPath()
         cup.move(to: NSPoint(x: 2.5, y: 10.5))
         cup.line(to: NSPoint(x: 12.5, y: 10.5))
@@ -12,55 +40,18 @@ enum CupGlyph {
         cup.line(to: NSPoint(x: 5.5, y: 3))
         cup.curve(to: NSPoint(x: 2.5, y: 6), controlPoint1: NSPoint(x: 3.8, y: 3), controlPoint2: NSPoint(x: 2.5, y: 4.3))
         cup.close()
-        if full { cup.fill() }
+        if filled { cup.fill() }
 
-        let lines = NSBezierPath()
-        lines.append(cup)
-        // Handle.
-        lines.move(to: NSPoint(x: 12.5, y: 9.5))
-        lines.curve(to: NSPoint(x: 12.3, y: 5.2), controlPoint1: NSPoint(x: 17, y: 10), controlPoint2: NSPoint(x: 16.6, y: 5))
-        if full {
-            for x in [5.5, 9.5] {
-                lines.move(to: NSPoint(x: x, y: 13))
-                lines.curve(to: NSPoint(x: x, y: 16.5), controlPoint1: NSPoint(x: x + 1.4, y: 14.2), controlPoint2: NSPoint(x: x - 1.4, y: 15.3))
-            }
+        // Handle. It ends on the cup's edge, so it never shows inside an outlined cup.
+        cup.move(to: NSPoint(x: 12.5, y: 9.3))
+        cup.curve(to: NSPoint(x: 12.5, y: 5.2), controlPoint1: NSPoint(x: 16.6, y: 9.6), controlPoint2: NSPoint(x: 16.6, y: 5))
+        for x in steam {
+            cup.move(to: NSPoint(x: x, y: 13))
+            cup.curve(to: NSPoint(x: x, y: 16.8), controlPoint1: NSPoint(x: x + 1.5, y: 14.3), controlPoint2: NSPoint(x: x - 1.5, y: 15.5))
         }
-        lines.lineWidth = 1.4
-        lines.lineCapStyle = .round
-        lines.lineJoinStyle = .round
-        lines.stroke()
-    }
-
-    /// The app icon's tile and cup, filling `rect`. `amber` off draws it in one color, with the cup cut out.
-    static func drawTile(in rect: NSRect, amber: Bool, full: Bool) {
-        let context = NSGraphicsContext.current!
-        let tile = NSBezierPath(roundedRect: rect, xRadius: rect.width * 0.225, yRadius: rect.width * 0.225)
-        if amber {
-            // Brand amber, #B45309, lit from above.
-            let light = NSColor(srgbRed: 0.878, green: 0.467, blue: 0.102, alpha: 1)
-            NSGradient(starting: light, ending: NSColor(srgbRed: 0.706, green: 0.325, blue: 0.035, alpha: 1))!.draw(in: tile, angle: -90)
-        } else {
-            NSColor.black.setFill()
-            tile.fill()
-        }
-        context.saveGraphicsState()
-        if !amber { context.compositingOperation = .destinationOut }
-        NSColor.white.set()
-        let scale = rect.width * 0.74 / 18
-        context.cgContext.translateBy(x: rect.midX - 9 * scale, y: rect.midY - 9 * scale)
-        context.cgContext.scaleBy(x: scale, y: scale)
-        draw(full: full)
-        context.restoreGraphicsState()
-    }
-
-    /// Amber and steaming while awake. Otherwise one color that follows the menu bar, with an empty cup.
-    static func menuBarImage(awake: Bool, label: String) -> NSImage {
-        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { rect in
-            drawTile(in: rect, amber: awake, full: awake)
-            return true
-        }
-        image.isTemplate = !awake
-        image.accessibilityDescription = label
-        return image
+        cup.lineWidth = lineWidth
+        cup.lineCapStyle = .round
+        cup.lineJoinStyle = .round
+        cup.stroke()
     }
 }
