@@ -7,6 +7,7 @@ A free menu bar app that keeps your Mac awake while something needs it, then let
 - **Sessions** for a set time, until a time of day, while an app is open, while a command runs, or while downloads finish.
 - **Rules** that start on their own: apps, background processes, displays, power, battery, Wi-Fi, USB, Bluetooth, drives, sound output, processor load, days and times.
 - **Closed-lid sessions** that end if the Mac gets hot or the battery runs low.
+- **Battery saving:** when unplugged, the Mac keeps working but the display can turn off.
 - **What is keeping this Mac awake:** every app holding off sleep, plus a history of sessions and why each ended.
 - **Global shortcuts, Apple Shortcuts and a `nursi` command.**
 - No account, no tracking, no network connections.

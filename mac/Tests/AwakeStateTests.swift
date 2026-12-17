@@ -124,6 +124,50 @@ struct AwakeStateTests {
         #expect(state.wanted != nil)
     }
 
+    private static let unplugged = World(pluggedIn: false, battery: 80)
+
+    @Test func onBatteryTheDisplayMayTurnOffButTheMacStaysAwake() throws {
+        var state = AwakeState()
+        try state.start(.never, options: SessionOptions(displayOn: true, lidClosed: true), now: now)
+        state.update(Self.unplugged)
+        #expect(state.wanted == SessionOptions(displayOn: false, lidClosed: true))
+        #expect(state.displayHeldBack)
+        state.update(onPower)
+        #expect(state.wanted?.displayOn == true)
+        #expect(!state.displayHeldBack)
+    }
+
+    @Test func savingBatteryCanBeTurnedOff() throws {
+        var state = AwakeState()
+        try state.start(.never, options: SessionOptions(), now: now)
+        state.update(Self.unplugged, rules: [], limits: Limits(saveBattery: false), now: now)
+        #expect(state.wanted?.displayOn == true)
+    }
+
+    @Test func keepingTheDisplayOnLastsForOneSession() throws {
+        var state = AwakeState()
+        try state.start(.never, options: SessionOptions(), now: now)
+        state.update(Self.unplugged)
+        state.keepDisplayOnAnyway()
+        #expect(state.wanted?.displayOn == true)
+        state.update(onPower)
+        state.update(Self.unplugged)
+        #expect(state.wanted?.displayOn == true, "Plugging in and out must not undo the choice")
+        try state.start(.never, options: SessionOptions(), now: now)
+        #expect(state.wanted?.displayOn == false)
+        state.keepDisplayOnAnyway()
+        state.stopAll(reason: .stopped, now: now)
+        try state.start(.process(pid: 1, name: "make"), options: SessionOptions(), now: now)
+        #expect(state.wanted?.displayOn == false)
+    }
+
+    @Test func settingsSavedBeforeSaveBatteryStillLoad() throws {
+        let saved = Data(#"{"batteryFloor":35,"stopWhenHot":false}"#.utf8)
+        #expect(try JSONDecoder().decode(Limits.self, from: saved) == Limits(batteryFloor: 35, stopWhenHot: false))
+        let noFloor = Limits(batteryFloor: nil, saveBattery: false)
+        #expect(try JSONDecoder().decode(Limits.self, from: JSONEncoder().encode(noFloor)) == noFloor)
+    }
+
     @Test func historyIsCapped() throws {
         var state = AwakeState()
         for _ in 0..<(AwakeState.historyLimit + 5) {

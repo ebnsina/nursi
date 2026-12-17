@@ -72,6 +72,8 @@ final class Engine {
         if state.wanted == nil { tryStart(.never) } else { stop() }
     }
 
+    func keepDisplayOnAnyway() { change { $0.keepDisplayOnAnyway() } }
+
     func extend() { change { $0.extendMain(by: 30 * 60) } }
 
     /// The panel's switches apply to the running session and to the next one.

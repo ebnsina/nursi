@@ -4,6 +4,22 @@ struct Limits: Codable, Equatable {
     /// Nil turns the battery limit off.
     var batteryFloor: Int? = 20
     var stopWhenHot = true
+    /// On battery, sessions keep the Mac working but let the display turn off.
+    var saveBattery = true
+
+    init(batteryFloor: Int? = 20, stopWhenHot: Bool = true, saveBattery: Bool = true) {
+        self.batteryFloor = batteryFloor
+        self.stopWhenHot = stopWhenHot
+        self.saveBattery = saveBattery
+    }
+
+    /// Settings saved before `saveBattery` existed must still load.
+    init(from decoder: any Decoder) throws {
+        let saved = try decoder.container(keyedBy: CodingKeys.self)
+        batteryFloor = try saved.decodeIfPresent(Int.self, forKey: .batteryFloor)
+        stopWhenHot = try saved.decode(Bool.self, forKey: .stopWhenHot)
+        saveBattery = try saved.decodeIfPresent(Bool.self, forKey: .saveBattery) ?? true
+    }
 }
 
 enum Block: Equatable {
@@ -48,11 +64,23 @@ struct AwakeState: Equatable {
     private(set) var history: [HistoryEntry]
     /// Rules the user stopped by hand. They stay off until their conditions stop matching.
     private var dismissed: Set<UUID> = []
+    private var savingBattery = false
+    /// The user asked for the display to stay on despite the battery. Lasts until a new session, or until nothing runs.
+    private var displayOnAnyway = false
 
     init(history: [HistoryEntry] = []) { self.history = history }
 
     /// Nil means the Mac is free to sleep.
     var wanted: SessionOptions? {
+        guard var options = requested else { return nil }
+        if displayHeldBack { options.displayOn = false }
+        return options
+    }
+
+    /// A session asks for the display to stay on, but it may turn off to save battery.
+    var displayHeldBack: Bool { savingBattery && !displayOnAnyway && requested?.displayOn == true }
+
+    private var requested: SessionOptions? {
         let all = sessions.map(\.options) + activeRules.map(\.options)
         return all.dropFirst().reduce(all.first) { $0?.merged(with: $1) }
     }
@@ -67,7 +95,10 @@ struct AwakeState: Equatable {
     mutating func start(_ end: SessionEnd, options: SessionOptions, now: Date) throws(StartError) {
         if let block { throw StartError(block.message) }
         if case .at(let date) = end, date <= now { throw StartError("That time has already passed.") }
-        if !end.isProcess, let main { finish(main.id, reason: .replaced, now: now) }
+        if !end.isProcess {
+            if let main { finish(main.id, reason: .replaced, now: now) }
+            displayOnAnyway = false
+        }
         sessions.append(Session(end: end, options: options, started: now))
     }
 
@@ -82,10 +113,13 @@ struct AwakeState: Equatable {
         sessions[index].options = options
     }
 
+    mutating func keepDisplayOnAnyway() { displayOnAnyway = requested != nil }
+
     mutating func finish(_ id: UUID, reason: EndReason, now: Date) {
         guard let index = sessions.firstIndex(where: { $0.id == id }) else { return }
         let session = sessions.remove(at: index)
         record(session.end.label, from: session.started, to: now, reason)
+        forgetDisplayChoiceWhenIdle()
     }
 
     mutating func stopAll(reason: EndReason, now: Date) {
@@ -96,6 +130,7 @@ struct AwakeState: Equatable {
 
     mutating func update(_ world: World, rules: [Rule], limits: Limits, now: Date) {
         block = currentBlock(world, limits)
+        savingBattery = limits.saveBattery && !world.pluggedIn && world.battery != nil
         if let block {
             stopAll(reason: block.reason, now: now)
             return
@@ -142,6 +177,11 @@ struct AwakeState: Equatable {
             record("Rule: \(rule.name)", from: rule.started, to: now, reason)
         }
         activeRules.removeAll(where: shouldEnd)
+        forgetDisplayChoiceWhenIdle()
+    }
+
+    private mutating func forgetDisplayChoiceWhenIdle() {
+        if requested == nil { displayOnAnyway = false }
     }
 
     private mutating func record(_ label: String, from started: Date, to ended: Date, _ reason: EndReason) {
