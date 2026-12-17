@@ -126,38 +126,62 @@ struct AwakeStateTests {
 
     private static let unplugged = World(pluggedIn: false, battery: 80)
 
-    @Test func onBatteryTheDisplayMayTurnOffButTheMacStaysAwake() throws {
+    private static let displayRule = Rule(name: "Desk", conditions: [Condition(kind: .externalDisplay)], options: SessionOptions(displayOn: true))
+    private static func deskWorld(pluggedIn: Bool) -> World {
+        var world = unplugged
+        world.pluggedIn = pluggedIn
+        world.externalDisplay = true
+        return world
+    }
+
+    /// Reported: the screen went dark and locked before the chosen time, because the Mac was on battery.
+    @Test(arguments: [SessionEnd.never, .at(Date(timeIntervalSinceReferenceDate: 1e10)), .process(pid: 1, name: "make")])
+    func aSessionKeepsTheDisplayOnWhenUnplugged(end: SessionEnd) throws {
         var state = AwakeState()
-        try state.start(.never, options: SessionOptions(displayOn: true, lidClosed: true), now: now)
+        try state.start(end, options: SessionOptions(displayOn: true), now: now)
         state.update(Self.unplugged)
-        #expect(state.wanted == SessionOptions(displayOn: false, lidClosed: true))
-        #expect(state.displayHeldBack)
-        state.update(onPower)
         #expect(state.wanted?.displayOn == true)
         #expect(!state.displayHeldBack)
     }
 
-    @Test func savingBatteryCanBeTurnedOff() throws {
+    @Test func aSessionWithTheDisplayOffLeavesItOff() throws {
         var state = AwakeState()
-        try state.start(.never, options: SessionOptions(), now: now)
-        state.update(Self.unplugged, rules: [], limits: Limits(saveBattery: false), now: now)
-        #expect(state.wanted?.displayOn == true)
+        try state.start(.never, options: SessionOptions(displayOn: false), now: now)
+        state.update(Self.unplugged)
+        #expect(state.wanted?.displayOn == false)
+        #expect(!state.displayHeldBack)
     }
 
-    @Test func keepingTheDisplayOnLastsForOneSession() throws {
+    @Test func rulesLetTheDisplayTurnOffWhenUnplugged() throws {
         var state = AwakeState()
-        try state.start(.never, options: SessionOptions(), now: now)
-        state.update(Self.unplugged)
+        let update = { (state: inout AwakeState, pluggedIn: Bool, limits: Limits) in
+            state.update(Self.deskWorld(pluggedIn: pluggedIn), rules: [Self.displayRule], limits: limits, now: now)
+        }
+        update(&state, false, Limits())
+        #expect(state.wanted?.displayOn == false)
+        #expect(state.displayHeldBack)
+        update(&state, false, Limits(saveBattery: false))
+        #expect(state.wanted?.displayOn == true, "The setting turns battery saving off")
+        update(&state, true, Limits())
+        #expect(state.wanted?.displayOn == true, "Plugged in, rules keep it on")
+        update(&state, false, Limits())
+        try state.start(.never, options: SessionOptions(displayOn: true), now: now)
+        #expect(state.wanted?.displayOn == true, "A session beside the rule still wins")
+    }
+
+    @Test func keepingTheDisplayOnLastsUntilNothingRuns() {
+        var state = AwakeState()
+        let update = { (state: inout AwakeState, pluggedIn: Bool) in
+            state.update(Self.deskWorld(pluggedIn: pluggedIn), rules: [Self.displayRule], limits: Limits(), now: now)
+        }
+        update(&state, false)
         state.keepDisplayOnAnyway()
         #expect(state.wanted?.displayOn == true)
-        state.update(onPower)
-        state.update(Self.unplugged)
+        update(&state, true)
+        update(&state, false)
         #expect(state.wanted?.displayOn == true, "Plugging in and out must not undo the choice")
-        try state.start(.never, options: SessionOptions(), now: now)
-        #expect(state.wanted?.displayOn == false)
-        state.keepDisplayOnAnyway()
-        state.stopAll(reason: .stopped, now: now)
-        try state.start(.process(pid: 1, name: "make"), options: SessionOptions(), now: now)
+        state.update(Self.unplugged)
+        update(&state, false)
         #expect(state.wanted?.displayOn == false)
     }
 
