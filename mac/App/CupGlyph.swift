@@ -13,19 +13,19 @@ enum CupGlyph {
         return image
     }
 
-    /// The app icon: a white cup on an amber tile.
+    /// The app icon: a dark cup on a gold tile.
     static func drawTile(in rect: NSRect) {
-        // Brand amber, #B45309, lit from above.
-        let light = NSColor(srgbRed: 0.878, green: 0.467, blue: 0.102, alpha: 1)
-        let amber = NSColor(srgbRed: 0.706, green: 0.325, blue: 0.035, alpha: 1)
+        // Lamp gold, #FFB81F, lit from above.
+        let light = NSColor(srgbRed: 1, green: 0.796, blue: 0.322, alpha: 1)
+        let gold = NSColor(srgbRed: 1, green: 0.722, blue: 0.122, alpha: 1)
         let tile = NSBezierPath(roundedRect: rect, xRadius: rect.width * 0.225, yRadius: rect.width * 0.225)
-        NSGradient(starting: light, ending: amber)!.draw(in: tile, angle: -90)
+        NSGradient(starting: light, ending: gold)!.draw(in: tile, angle: -90)
 
         let context = NSGraphicsContext.current!, scale = rect.width * 0.74 / 18
         context.saveGraphicsState()
         context.cgContext.translateBy(x: rect.midX - 9 * scale, y: rect.midY - 9 * scale)
         context.cgContext.scaleBy(x: scale, y: scale)
-        NSColor.white.set()
+        NSColor(srgbRed: 0.11, green: 0.082, blue: 0.012, alpha: 1).set()
         draw(filled: true, steam: [5.5, 9.5], lineWidth: 1.4)
         context.restoreGraphicsState()
     }
