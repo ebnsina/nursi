@@ -24,8 +24,9 @@
 	--line-strong: light-dark(oklch(0.62 0 0), oklch(0.52 0.008 260));
 	--ink: light-dark(oklch(0.2 0.004 260), oklch(0.96 0.002 260));
 	--ink-2: light-dark(oklch(0.45 0.005 260), oklch(0.73 0.005 260));
-	--accent: #b45309; /* white text reads on it in both themes */
-	--accent-text: light-dark(#b45309, oklch(0.78 0.14 65));
+	--accent: #ffb81f; /* lamp gold: fills only, always with --on-accent */
+	--on-accent: #1c1503;
+	--accent-text: light-dark(#8a5b00, #ffc54d);
 
 	/* Card tones. */
 	--t-blue: light-dark(oklch(0.5 0.17 262), oklch(0.74 0.13 262));
@@ -151,7 +152,7 @@ a {
 	stroke-linejoin: round;
 }
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-text);
 	outline-offset: 2px;
 }
 :is(main, section):focus {
@@ -181,7 +182,7 @@ a {
 	left: 0.5rem;
 	padding: 0.5rem 0.75rem;
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	translate: 0 -200%;
 }
 .skip:focus {
@@ -198,7 +199,7 @@ a {
 	padding-inline: 1.25rem;
 	border: 1px solid transparent;
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	font-weight: 500;
 	text-decoration: none;
 	white-space: nowrap;
@@ -433,7 +434,7 @@ h1 {
 }
 .ticks .i {
 	margin-top: 0.2rem;
-	color: var(--accent);
+	color: var(--accent-text);
 }
 
 /* Try it: what to wait for, its one detail, and the command it makes. */
@@ -475,7 +476,7 @@ h1 {
 	position: absolute;
 	inset: auto 0 0;
 	height: 2px;
-	background: var(--accent);
+	background: var(--accent-text);
 	scale: 0 1;
 	transition: scale 200ms var(--ease);
 }
@@ -498,7 +499,7 @@ h1 {
 	cursor: pointer;
 }
 :is(.kinds, .lengths) label:has(:focus-visible) {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-text);
 	outline-offset: -2px;
 }
 .detail {
@@ -560,7 +561,7 @@ h1 {
 }
 .lengths label:has(:checked) {
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 /* Switches, as in the app. */
 .switches {
@@ -601,6 +602,9 @@ h1 {
 	background: var(--accent);
 }
 .switch :checked::before {
+	background: var(--on-accent);
+}
+.switch :checked::before {
 	translate: 1.125rem 0;
 }
 .made {
@@ -625,7 +629,7 @@ h1 {
 }
 .made code::before {
 	content: '$ ' / '';
-	color: oklch(0.78 0.14 65);
+	color: #ffc54d;
 }
 #plain {
 	color: oklch(0.75 0.005 260);
@@ -800,7 +804,7 @@ code {
 	left: 0;
 	width: 1px;
 	height: 2px;
-	background: var(--accent);
+	background: var(--accent-text);
 	transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
 	transform-origin: left;
 }
@@ -1320,7 +1324,7 @@ code {
 .chat .me p {
 	border-color: transparent;
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 .chat img,
 .avatar {
@@ -1390,7 +1394,7 @@ code {
 	--crest: clamp(18rem, 26vw, 25rem); /* from the top of the footer to the planet's edge */
 	--r: max(110vw, 34rem);
 	--pos: circle at 50% calc(var(--crest) + var(--r));
-	--glow: oklch(0.72 0.17 60);
+	--glow: oklch(0.82 0.16 80);
 	color-scheme: dark;
 	position: relative;
 	isolation: isolate;
@@ -1527,7 +1531,7 @@ code {
 
 @media (hover: hover) and (pointer: fine) {
 	.cta:hover {
-		background: color-mix(in oklab, var(--accent) 86%, #000);
+		background: color-mix(in oklab, var(--accent) 90%, #000);
 	}
 	.cta.ghost:hover {
 		background: var(--hover);
